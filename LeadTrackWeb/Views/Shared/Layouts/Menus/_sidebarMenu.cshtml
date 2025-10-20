@@ -1,0 +1,71 @@
+﻿@{
+    var username = User.Identity?.Name; 
+}
+
+@if (User.Identity != null && User.Identity.IsAuthenticated)
+{
+    @if (username == "admin")
+    {
+
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="bi bi-calendar-check"></i>
+
+                <p>
+                    Basic
+                    <i class="nav-arrow bi bi-chevron-right"></i>
+                </p>
+            </a>
+
+
+
+
+            <ul class="nav nav-treeview">
+                <li class="nav-item">
+                    <a asp-controller="Domain" asp-action="Index" class="nav-link">
+                        <i class="ms-4 bi bi-globe"></i>
+                        <p>Zone</p>
+                    </a>
+                </li>
+
+            </ul>
+
+        </li>
+
+
+        
+
+      
+
+    }
+    else
+    {
+       
+
+    }
+        <li class="nav-item">
+            <a href="#" class="nav-link">
+                <i class="bi bi-person"></i>
+
+                <p>
+                    User
+                    <i class="nav-arrow bi bi-chevron-right"></i>
+                </p>
+            </a>
+
+
+
+
+            <ul class="nav nav-treeview">
+                <li class="nav-item">
+                    <a asp-controller="Account" asp-action="Logout" class="nav-link">
+                        <i class="ms-4 bi bi-door-open"></i>
+                        <p>LogOut</p>
+                    </a>
+                </li>
+
+            </ul>
+
+        </li>
+   
+}

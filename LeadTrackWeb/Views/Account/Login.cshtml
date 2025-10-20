@@ -1,0 +1,128 @@
+﻿<style>
+    body {
+        margin: 0;
+        font-family: "Roboto", sans-serif;
+    }
+
+    #login {
+        background: url("https://p4.wallpaperbetter.com/wallpaper/744/804/845/computer-engineering-science-tech-wallpaper-preview.jpg") center center/cover no-repeat;
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .divGroup {
+        text-align: center;
+    }
+
+    .glass {
+        padding: 50px 40px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        animation: fadeIn 1.2s ease-in-out;
+        transition: all 0.3s ease;
+        width: 300px;
+    }
+
+    .glass:hover {
+        transform: scale(1.02);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .welcomeHeader h1 {
+        color: #fff;
+        letter-spacing: 1px;
+        font-size: 28px;
+        margin-bottom: 25px;
+        text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+    }
+
+    .inputCustomStyle {
+        width: 100%;
+        padding: 12px 15px;
+        margin-bottom: 15px;
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        color: #fff;
+        font-size: 14px;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+
+    .inputCustomStyle:focus {
+        border-color: #00c8ff;
+        box-shadow: 0 0 10px rgba(0, 200, 255, 0.6);
+        background: rgba(0, 0, 0, 0.6);
+    }
+
+    .glassBtn {
+        width: 100%;
+        padding: 12px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 25px;
+        background: linear-gradient(135deg, #00c8ff, #0072ff);
+        color: white;
+        font-size: 15px;
+        cursor: pointer;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+    }
+
+    .glassBtn:hover {
+        background: linear-gradient(135deg, #0072ff, #00c8ff);
+        box-shadow: 0 0 15px rgba(0, 200, 255, 0.6);
+        transform: translateY(-2px);
+    }
+
+    @@media (max-width: 480px) {
+        .glass {
+            width: 85%;
+            padding: 30px 25px;
+        }
+        .welcomeHeader h1 {
+            font-size: 22px;
+        }
+    }
+</style>
+
+<form class="box" asp-controller="Account" asp-action="Login" method="post">
+    <div id="login">
+      <div class="divGroup glass">
+        <div class="welcomeHeader">
+          <h1>Welcome</h1>
+        </div>
+
+        <div>
+                <input placeholder="Username" name="username" autocomplete="off" class="inputCustomStyle" />
+        </div>
+
+        <div>
+                <input type="password" name="password" autocomplete="new-password" class="inputCustomStyle" placeholder="Password" />
+        </div>
+
+        <div>
+          <button type="submit" class="glassBtn">Login</button>
+        </div>
+      </div>
+    </div>
+</form>
