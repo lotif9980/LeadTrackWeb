@@ -6,19 +6,22 @@
 }
 
 <div class="container-fluid mt-3">
-    <div class="d-flex justify-content-sm-between mb-2">
-        <div>
-            <input type="text" id="searchBox" class="form-control" placeholder="Search Zone Name" />
-        </div>
-
-        <div class="">
-            <a asp-controller="Zone" asp-action="Save" class="btn btn-primary">Add Zone</a>
-        </div>
-
-    </div>
+    
     <div class="row">
         <div class="col-md-12">
             <div class="card mb-4">
+                <div class="card-head">
+                    <div class="d-flex justify-content-sm-between m-2">
+                        <div>
+                            <input type="text" id="searchBox" class="form-control" placeholder="Search Zone Name" />
+                        </div>
+
+                        <div class="">
+                            <a asp-controller="Zone" asp-action="Save" class="btn btn-primary">Add Zone</a>
+                        </div>
+
+                    </div>
+                </div>
                 <!-- /.card-header -->
                 <div class="card-body">
                     <table class="table table-bordered table-hover">
