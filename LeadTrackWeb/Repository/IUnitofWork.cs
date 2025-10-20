@@ -2,9 +2,7 @@
 {
     public interface IUnitofWork: IDisposable
     {
-
-        //IDomainRepository DomainRepository { get; }
-
+        IZoneRepository ZoneRepository { get; }
 
 
         int Complete();

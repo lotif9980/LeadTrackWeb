@@ -6,7 +6,7 @@ namespace LeadTrackWeb.Repository
     {
         protected readonly Db db;
 
-        //public IDomainRepository DomainRepository { get; set; }
+        public IZoneRepository ZoneRepository { get; set; }
         public int Complete()
         {
             return db.SaveChanges();
@@ -20,8 +20,8 @@ namespace LeadTrackWeb.Repository
         public UnitOfWork(Db db)
         {
             this.db = db;
-            //DomainRepository = new DomainRepository(db);
-            
+            ZoneRepository = new ZoneRepository(db);
+
 
         }
     }
