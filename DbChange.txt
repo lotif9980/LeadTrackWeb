@@ -1,3 +1,33 @@
+-------------------------------------------------------------------------------------------------------------
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[LeadCustomers](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Code] [nvarchar](150) NULL,
+	[BusinessName] [nvarchar](max) NULL,
+	[PersonName] [nvarchar](250) NULL,
+	[Phone] [nvarchar](50) NULL,
+	[Address] [nvarchar](250) NULL,
+	[ZoneId] [int] NULL,
+	[BusinessType] [int] NULL,
+	[Note] [nvarchar](max) NULL,
+	[CreatedDate] [datetime] NULL,
+	
+ CONSTRAINT [PK_LeadCustomers] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+
+
+
+-------------------------------------------------------------------------------------------------------------
+
 /****** Object:  Table [dbo].[Zones]    Script Date: 20-Oct-25 4:55:20 PM ******/
 SET ANSI_NULLS ON
 GO
@@ -16,8 +46,7 @@ CREATE TABLE [dbo].[Zones](
 ) ON [PRIMARY]
 GO
 
-
------
+-------------------------------------------------------------------------------------------------------------
 
 SET ANSI_NULLS ON
 GO

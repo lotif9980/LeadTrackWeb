@@ -8,6 +8,9 @@ namespace LeadTrackWeb.Repository
 
         public IZoneRepository ZoneRepository { get; set; }
         public IBusinesRepository BusinesRepository {  get; set; }
+        public ILeadCustomerRepository LeadCustomerRepository { get; set; }
+
+
         public int Complete()
         {
             return db.SaveChanges();
@@ -23,6 +26,7 @@ namespace LeadTrackWeb.Repository
             this.db = db;
             ZoneRepository = new ZoneRepository(db);
             BusinesRepository=new BusinesRepository(db);
+            LeadCustomerRepository=new LeadCustomerRepository(db);
 
         }
     }

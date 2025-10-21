@@ -33,6 +33,7 @@ namespace LeadTrackWeb.Data
 
         public DbSet<Zone> Zones { get; set; }
         public DbSet<Busines> Business { get; set; }
+        public DbSet<LeadCustomer> LeadCustomers { get; set; }
 
     }
 }

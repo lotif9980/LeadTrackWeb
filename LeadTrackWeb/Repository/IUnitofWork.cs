@@ -4,6 +4,7 @@
     {
         IZoneRepository ZoneRepository { get; }
         IBusinesRepository BusinesRepository { get; }
+        ILeadCustomerRepository LeadCustomerRepository { get; }
 
 
         int Complete();
