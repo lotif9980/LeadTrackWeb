@@ -1,0 +1,73 @@
+﻿@using LeadTrackWeb.Models
+@model Busines
+
+
+@{
+    ViewData["Title"] = "Add Business";
+}
+
+
+<div class="container-fluid mt-3">
+    <form asp-action="Save" id="myForm" method="post">
+        <div class="row d-flex justify-content-center">
+            <!-- Left Column -->
+            <div class="col-md-6">
+                <div class="card mb-3 shadow-sm">
+
+                    <div class="card-header">
+                        <div class="d-flex justify-content-between">
+                            <p>Business Information</p>
+                            <a class="btn btn-primary btn-sm" asp-action="Index">Exesting Business</a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+
+                        <!-- Code -->
+                        <div class="mb-3 row">
+                            <label asp-for="Code" class="col-sm-3 col-form-label">Code</label>
+                            <div class="col-sm-9">
+                                <input asp-for="Code" class="form-control" id="code" readonly>
+                                <span asp-validation-for="Code" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <!-- Zone Name -->
+                        <div class="mb-3 row">
+                            <label asp-for="BusinesName" class="col-sm-3 col-form-label">Busines Name</label>
+                            <div class="col-sm-9">
+                                <input asp-for="BusinesName" class="form-control" id="businesName">
+                                <span asp-validation-for="BusinesName" class="text-danger"></span>
+                            </div>
+                        </div>
+
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="reset" class="btn btn-danger">Reset</button>
+                            <button type="submit" class="btn btn-warning">Save</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+    $(document).ready(function(){
+          $('#businesName').focus();
+
+        $("#myForm").on('submit',function(){
+            var businesName=$("#businesName").val().trim();
+
+            var offset=20;
+            var container=$("body");
+
+            if(businesName==="")offset=createAlert("❌ Busines Name is Required",container,offset)
+
+
+               if($(".field-alert").length >0) return false;
+               this.submit();
+        });
+    })
+</script>

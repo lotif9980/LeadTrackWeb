@@ -58,12 +58,12 @@
           $('#zoneName').focus();
 
         $("#myForm").on('submit',function(){
-            var courseName=$("#zoneName").val().trim();
+            var zoneName=$("#zoneName").val().trim();
 
             var offset=20;
             var container=$("body");
 
-            if(courseName==="")offset=createAlert("❌ Zone is Required",container,offset)
+            if(zoneName==="")offset=createAlert("❌ Zone is Required",container,offset)
    
 
                if($(".field-alert").length >0) return false;
