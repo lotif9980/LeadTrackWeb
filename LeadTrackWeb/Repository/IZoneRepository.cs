@@ -8,5 +8,8 @@ namespace LeadTrackWeb.Repository
         public string GenerateCode();
         public void Save(Zone zone);
         public bool DuplicateCheck(string name);
+        public void Delete(int id);
+        public Zone GetById(int id);
+        public void Update(Zone zone); 
     }
 }

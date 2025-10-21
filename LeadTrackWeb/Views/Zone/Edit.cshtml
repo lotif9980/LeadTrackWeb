@@ -1,0 +1,76 @@
+﻿@using LeadTrackWeb.Models
+@model Zone
+
+
+@{
+    ViewData["Title"] = "Add Zone";
+}
+
+
+<div class="container-fluid mt-3">
+    <form asp-action="Update" id="myForm" method="post">
+        <div class="row d-flex justify-content-center">
+            <!-- Left Column -->
+            <div class="col-md-6">
+                <div class="card mb-3 shadow-sm">
+
+                    <div class="card-header">
+                        <div class="d-flex justify-content-between">
+                            <p>Zone Information</p>
+                            <a class="btn btn-primary btn-sm" asp-action="Index">Exesting Zone</a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+
+                      
+                                <input asp-for="Id" type="hidden" class="form-control" id="id" readonly>
+                        
+                        <!-- Code -->
+                        <div class="mb-3 row">
+                            <label asp-for="Code" class="col-sm-3 col-form-label">Code</label>
+                            <div class="col-sm-9">
+                                <input asp-for="Code" class="form-control" id="code" readonly>
+                                <span asp-validation-for="Code" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <!-- Zone Name -->
+                        <div class="mb-3 row">
+                            <label asp-for="ZoneName" class="col-sm-3 col-form-label">Zone Name</label>
+                            <div class="col-sm-9">
+                                <input asp-for="ZoneName" class="form-control" id="zoneName">
+                                <span asp-validation-for="ZoneName" class="text-danger"></span>
+                            </div>
+                        </div>
+
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="reset" class="btn btn-danger">Reset</button>
+                            <button type="submit" class="btn btn-warning">Save</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+    $(document).ready(function(){
+          $('#zoneName').focus();
+
+        $("#myForm").on('submit',function(){
+            var courseName=$("#zoneName").val().trim();
+
+            var offset=20;
+            var container=$("body");
+
+            if(courseName==="")offset=createAlert("❌ Zone is Required",container,offset)
+
+
+               if($(".field-alert").length >0) return false;
+               this.submit();
+        });
+    })
+</script>

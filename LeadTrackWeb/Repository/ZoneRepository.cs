@@ -1,5 +1,6 @@
 ﻿using LeadTrackWeb.Data;
 using LeadTrackWeb.Models;
+using System.Net.Http.Headers;
 
 namespace LeadTrackWeb.Repository
 {
@@ -37,6 +38,20 @@ namespace LeadTrackWeb.Repository
             _db.Zones.Add(zone);
         }
 
-      
+        public void Delete(int id)
+        {
+            var data = _db.Zones.Find(id);
+            _db.Zones.Remove(data);
+        }
+
+        public Zone GetById(int id)
+        {
+            return _db.Zones.Find(id);
+        }
+
+        public void Update(Zone zone)
+        {
+            _db.Zones.Update(zone);
+        }
     }
 }

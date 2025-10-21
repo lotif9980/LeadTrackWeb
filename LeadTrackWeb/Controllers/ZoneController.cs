@@ -62,5 +62,50 @@ namespace LeadTrackWeb.Controllers
             return RedirectToAction("Save");
         }
 
+        public IActionResult Delete(int id)
+        {
+            
+            _unitofWork.ZoneRepository.Delete(id);
+            var result= _unitofWork.Complete();
+
+            if (result > 0)
+            {
+                TempData["Message"] = "✅ Delete Successful";
+                TempData["MessageType"] = "success";
+            }
+            else
+            {
+
+                TempData["Message"] = "❌ Delete Faild";
+                TempData["MessageType"] = "danger";
+            }
+            return RedirectToAction("Index");
+        }
+
+        public IActionResult Edit(int id)
+        {
+            var data =_unitofWork.ZoneRepository.GetById(id);
+            return View(data);
+        }
+
+        [HttpPost]
+        public IActionResult Update(Zone zone) 
+        {
+            _unitofWork.ZoneRepository.Update(zone);
+           var result= _unitofWork.Complete();
+            if (result > 0)
+            {
+                TempData["Message"] = "✅ Update Successful";
+                TempData["MessageType"] = "success";
+            }
+            else
+            {
+
+                TempData["Message"] = "❌ Update Faild";
+                TempData["MessageType"] = "danger";
+            }
+
+            return RedirectToAction("Index");
+        }
     }
 }

@@ -46,11 +46,11 @@
                                     <td>
                                         <div class="d-flex justify-content-center btn-group-sm ">
 
-                                            <a class="btn btn-primary ms-2" asp-route-id="@item.Id" asp- controller="Zone" asp-action="Edit">
+                                            <a class="btn btn-outline-primary ms-2" asp-route-id="@item.Id" asp- controller="Zone" asp-action="Edit">
                                                 <i class="fa fa-edit"></i>
                                             </a>
 
-                                            <a class="btn btn-danger ms-2"
+                                            <a class="btn btn-outline-danger ms-2"
                                                asp-route-id="@item.Id"
                                                asp-controller="Zone" asp-action="Delete">
                                                 <i class="fa fa-trash"></i>
@@ -77,6 +77,9 @@
 
 <script>
     $(document).ready(function () {
+
+      
+
         $('#searchBox').on('keyup', function () {
             var name = $(this).val();
 
