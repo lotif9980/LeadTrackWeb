@@ -15,5 +15,28 @@ namespace LeadTrackWeb.Repository
         {
            return  _db.Zones.ToList();
         }
+
+        public string GenerateCode()
+        {
+           var lastZoneCode=_db.Zones.OrderByDescending(x=>x.Id).Select(x=>x.Code).FirstOrDefault();
+            string newCode = "00001";
+
+            if(!string.IsNullOrEmpty(lastZoneCode) && int.TryParse(lastZoneCode, out int lastCode))
+            {
+                newCode = (lastCode + 1).ToString("D5");
+            };
+            return newCode;
+        }
+
+        public bool DuplicateCheck(string name)
+        {
+            return _db.Zones.Any(x=>x.ZoneName== name);
+        }
+        public void Save(Zone zone)
+        {
+            _db.Zones.Add(zone);
+        }
+
+      
     }
 }
