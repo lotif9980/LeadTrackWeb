@@ -11,6 +11,8 @@ namespace LeadTrackWeb.Repository
             _db = db;
         }
 
+       
+
         public IEnumerable<LeadCustomerVM> GetAll()
         {
             var data =(from lc in _db.LeadCustomers
@@ -29,5 +31,18 @@ namespace LeadTrackWeb.Repository
                        }).ToList();
             return data;
         }
+
+        public string GenerateCode()
+        {
+            var lastLeadCustomerCode=_db.LeadCustomers.OrderByDescending(x=>x.Id).Select(x=>x.Code).FirstOrDefault();
+            var newCode = "00001";
+            if(!string.IsNullOrEmpty(lastLeadCustomerCode) && int.TryParse(lastLeadCustomerCode,out int lastCode))
+            {
+                newCode = (lastCode + 1).ToString("D5");
+            }
+
+            return newCode;
+        }
+
     }
 }

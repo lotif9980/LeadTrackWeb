@@ -1,5 +1,6 @@
 ﻿using LeadTrackWeb.Helpers;
 using LeadTrackWeb.Repository;
+using LeadTrackWeb.ViewModel;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LeadTrackWeb.Controllers
@@ -21,5 +22,22 @@ namespace LeadTrackWeb.Controllers
                         .ToPagedList(page, pageSize);
             return View(data);
         }
+
+        public IActionResult Save()
+        {
+            var data = new LeadCustomerSVM
+            {
+               LeadCustomer=new Models.LeadCustomer
+               {
+                   Code=_unitofWork.LeadCustomerRepository.GenerateCode()
+               },
+               Busines=_unitofWork.BusinesRepository.GetAll(),
+               Zones=_unitofWork.ZoneRepository.GetAll()
+              
+            };
+            return View(data);
+        }
+
+
     }
 }

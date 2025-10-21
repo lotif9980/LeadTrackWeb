@@ -1,0 +1,175 @@
+﻿@using LeadTrackWeb.Models
+@using LeadTrackWeb.ViewModel
+@model LeadCustomerSVM
+@* @{
+    ViewData["Title"] = "Lead Customer Add";
+} *@
+
+<div class="container mt-3">
+    <form asp-action="Save" id="myForm" method="post" enctype="multipart/form-data">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <strong class="mb-0">Lead Customer Information</strong>
+                    <a class="btn btn-primary btn-sm" asp-action="Index">Existing Customer</a>
+                </div>
+
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <!-- Left Column -->
+                    <div class="col-md-6 border-end">
+                        <div class="mb-3 row">
+                            <label asp-for="LeadCustomer.Code" class="col-sm-4 col-form-label">Code</label>
+                            <div class="col-sm-8">
+                                <input asp-for="LeadCustomer.Code" class="form-control" id="code" readonly>
+                                <span asp-validation-for="LeadCustomer.Code" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 row">
+                            <label asp-for="LeadCustomer.BusinessName" class="col-sm-4 col-form-label">Business Name</label>
+                            <div class="col-sm-8">
+                                <input asp-for="LeadCustomer.BusinessName" class="form-control" id="bName">
+                                <span asp-validation-for="LeadCustomer.BusinessName" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 row">
+                            <label asp-for="LeadCustomer.PersonName" class="col-sm-4 col-form-label">Person Name</label>
+                            <div class="col-sm-8">
+                                <input asp-for="LeadCustomer.PersonName" class="form-control" id="personName" type="number">
+                                <span asp-validation-for="LeadCustomer.PersonName" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 row">
+                            <label asp-for="LeadCustomer.Phone" class="col-sm-4 col-form-label">Phone</label>
+                            <div class="col-sm-8">
+                                <input asp-for="LeadCustomer.Phone" class="form-control" id="phone">
+                                <span asp-validation-for="LeadCustomer.Phone" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 row">
+                            <label asp-for="LeadCustomer.Address" class="col-sm-4 col-form-label">Address</label>
+                            <div class="col-sm-8">
+                                <input asp-for="LeadCustomer.Address" class="form-control" id="address">
+                                <span asp-validation-for="LeadCustomer.Address" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="col-md-6">
+                         <div class="mb-4 row">
+                            <label asp-for="LeadCustomer.ZoneId" class="col-sm-4 col-form-label">Zone</label>
+                            <div class="col-sm-8">
+                                <select id="zoneId" asp-for="LeadCustomer.ZoneId" class="form-control zone-dropdown"
+                                        asp-items="@(new SelectList(Model.Zones, "Id", "ZoneName"))">
+                                    <option value="">---Select Zone---</option>
+                                </select>
+                                <span asp-validation-for="LeadCustomer.ZoneId" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4 row">
+                            <label asp-for="LeadCustomer.BusinessType" class="col-sm-4 col-form-label">Business Type</label>
+                            <div class="col-sm-8">
+                                <select id="businessId" asp-for="LeadCustomer.BusinessType" class="form-control business-dropdown"
+                                        asp-items="@(new SelectList(Model.Busines, "Id", "BusinesName"))">
+                                    <option value="">---Select Business Type---</option>
+                                </select>
+                                <span asp-validation-for="LeadCustomer.ZoneId" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 row">
+                            <label asp-for="LeadCustomer.Note" class="col-sm-4 col-form-label">Note</label>
+                            <div class="col-sm-8">
+                                <textarea asp-for="LeadCustomer.Note" class="form-control" rows="3"></textarea>
+                                <span asp-validation-for="LeadCustomer.Note" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        
+                    </div>
+                </div>
+
+
+                <!-- Buttons -->
+                <div class="d-flex justify-content-end gap-2 mt-3">
+                    <button type="reset" class="btn btn-danger">Reset</button>
+                    <button type="submit" class="btn btn-warning">Save</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+    $(document).ready(function(){
+
+        $(".zone-dropdown,.business-dropdown").select2({ width: '100%', allowClear: true });
+        $(document).on('select2:open', () => { document.querySelector('.select2-search__field').focus(); });
+
+
+        $("#myForm").on('submit',function(){
+            var name=$("#cName").val().trim();
+            var contactNo=$("#contactNo").val().trim();
+            var address=$("#address").val().trim();
+            var fatherName=$("#fatherName").val().trim();
+            var fatherContactNo=$("#fatherContactNo").val().trim();
+
+
+            var offset=20;
+            var container=$("body");
+
+            if(name==="")offset=createAlert("❌ Name is Required",container,offset)
+            if(contactNo==="")offset=createAlert("❌ Contact No is Required",container,offset)
+            if(address==="")offset=createAlert("❌ Address is Required",container,offset)
+            if(fatherName==="")offset=createAlert("❌ Father Name is Required",container,offset)
+            if(fatherContactNo==="")offset=createAlert("❌ Father Contact no is Required",container,offset)
+
+
+               if($(".field-alert").length >0) return false;
+               this.submit();
+        });
+
+            $("#showCourseDetails").change(function () {
+                if ($(this).is(":checked")) {
+                    $("#courseFeeSection").slideDown();
+                } else {
+                    $("#courseFeeSection").slideUp();
+                }
+            });
+
+       function updateDueAmount() {
+        var totalFee = parseFloat($("#totalFee").val()) || 0;
+        var paidAmount = parseFloat($("#paidAmount").val()) || 0;
+        var dueAmount = totalFee - paidAmount;
+        $("#dueAmount").val(dueAmount.toFixed(0));
+       }
+
+      $('#courseId').on('change', function(){
+            var id = $(this).val();
+            if(id){
+                $.get('/Enrollment/GetCourseFee', { courseId: id }, function(fee){
+                    $('#totalFee').val(fee);
+                    updateDueAmount();
+                });
+            } else {
+                $('#totalFee').val(0);
+                updateDueAmount();
+            }
+      });
+
+        $("#totalFee, #paidAmount").on("input", updateDueAmount);
+
+        $("#totalFee, #paidAmount").on("focus", function(){
+            $(this).select();
+        });
+
+    })
+</script>

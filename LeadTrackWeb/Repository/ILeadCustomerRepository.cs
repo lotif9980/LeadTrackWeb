@@ -6,5 +6,7 @@ namespace LeadTrackWeb.Repository
     public interface ILeadCustomerRepository
     {
         public IEnumerable<LeadCustomerVM> GetAll();
+        public string GenerateCode();
+
     }
 }
