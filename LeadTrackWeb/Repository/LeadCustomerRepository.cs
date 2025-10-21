@@ -1,4 +1,5 @@
 ﻿using LeadTrackWeb.Data;
+using LeadTrackWeb.Models;
 using LeadTrackWeb.ViewModel;
 
 namespace LeadTrackWeb.Repository
@@ -44,5 +45,9 @@ namespace LeadTrackWeb.Repository
             return newCode;
         }
 
+        public void Save(LeadCustomer leadCustomer)
+        {
+           _db.LeadCustomers.Add(leadCustomer);
+        }
     }
 }

@@ -38,7 +38,7 @@
                         <div class="mb-3 row">
                             <label asp-for="LeadCustomer.PersonName" class="col-sm-4 col-form-label">Person Name</label>
                             <div class="col-sm-8">
-                                <input asp-for="LeadCustomer.PersonName" class="form-control" id="personName" type="number">
+                                <input asp-for="LeadCustomer.PersonName" class="form-control" id="personName" >
                                 <span asp-validation-for="LeadCustomer.PersonName" class="text-danger"></span>
                             </div>
                         </div>
@@ -46,7 +46,7 @@
                         <div class="mb-3 row">
                             <label asp-for="LeadCustomer.Phone" class="col-sm-4 col-form-label">Phone</label>
                             <div class="col-sm-8">
-                                <input asp-for="LeadCustomer.Phone" class="form-control" id="phone">
+                                <input asp-for="LeadCustomer.Phone" class="form-control" id="phone" type="number">
                                 <span asp-validation-for="LeadCustomer.Phone" class="text-danger"></span>
                             </div>
                         </div>

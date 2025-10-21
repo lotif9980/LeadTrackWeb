@@ -7,6 +7,7 @@ namespace LeadTrackWeb.Repository
     {
         public IEnumerable<LeadCustomerVM> GetAll();
         public string GenerateCode();
+        public void Save(LeadCustomer leadCustomer);
 
     }
 }

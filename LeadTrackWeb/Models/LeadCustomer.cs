@@ -1,4 +1,6 @@
-﻿namespace LeadTrackWeb.Models
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace LeadTrackWeb.Models
 {
     public class LeadCustomer
     {
@@ -11,6 +13,8 @@
         public int? ZoneId { get; set; }
         public int? BusinessType { get; set; }
         public string? Note { get; set; }
-        public DateTime? CreatedDate {  get; set; }
+
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        public DateTime CreatedDate {  get; set; }
     }
 }

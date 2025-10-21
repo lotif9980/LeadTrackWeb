@@ -4,7 +4,7 @@ namespace LeadTrackWeb.Repository
 {
     public class UnitOfWork :IUnitofWork
     {
-        protected readonly Db db;
+        protected readonly Db _db;
 
         public IZoneRepository ZoneRepository { get; set; }
         public IBusinesRepository BusinesRepository {  get; set; }
@@ -13,21 +13,25 @@ namespace LeadTrackWeb.Repository
 
         public int Complete()
         {
-            return db.SaveChanges();
+            return _db.SaveChanges();
         }
 
         public void Dispose()
         {
-            db.Dispose();
+            _db.Dispose();
         }
 
-        public UnitOfWork(Db db)
+        public UnitOfWork
+        (    Db db,
+             IZoneRepository zoneRepository,
+             IBusinesRepository businesRepository,
+             ILeadCustomerRepository leadCustomerRepository
+        )
         {
-            this.db = db;
-            ZoneRepository = new ZoneRepository(db);
-            BusinesRepository=new BusinesRepository(db);
-            LeadCustomerRepository=new LeadCustomerRepository(db);
-
+            _db = db;
+            ZoneRepository = zoneRepository;
+            BusinesRepository = businesRepository;
+            LeadCustomerRepository = leadCustomerRepository;
         }
     }
 }

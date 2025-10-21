@@ -1,4 +1,5 @@
 ﻿using LeadTrackWeb.Helpers;
+using LeadTrackWeb.Models;
 using LeadTrackWeb.Repository;
 using LeadTrackWeb.ViewModel;
 using Microsoft.AspNetCore.Mvc;
@@ -23,6 +24,8 @@ namespace LeadTrackWeb.Controllers
             return View(data);
         }
 
+
+        [HttpGet]
         public IActionResult Save()
         {
             var data = new LeadCustomerSVM
@@ -38,6 +41,38 @@ namespace LeadTrackWeb.Controllers
             return View(data);
         }
 
+
+        [HttpPost]
+        public IActionResult Save(LeadCustomerSVM model)
+        {
+            var data = new LeadCustomer
+            {
+                Id=model.LeadCustomer.Id,
+                BusinessName=model.LeadCustomer.BusinessName,
+                PersonName=model.LeadCustomer.PersonName,
+                Code=model.LeadCustomer.Code,
+                Phone=model.LeadCustomer.Phone,
+                Address=model.LeadCustomer.Address,
+                ZoneId=model.LeadCustomer.ZoneId,
+                BusinessType=model.LeadCustomer.BusinessType,
+                Note=model.LeadCustomer.Note
+            };
+
+            _unitofWork.LeadCustomerRepository.Save(data);
+            var result= _unitofWork.Complete();
+            if (result > 0)
+            {
+                TempData["Message"] = "✅ Save Successful";
+                TempData["MessageType"] = "success";
+            }
+            else
+            {
+
+                TempData["Message"] = "❌ Save Faild";
+                TempData["MessageType"] = "danger";
+            }
+            return RedirectToAction("Index");
+        }
 
     }
 }

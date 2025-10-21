@@ -11,6 +11,9 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddDbContext<Db>(options => options.UseSqlServer(Db.ConnectionString));
 builder.Services.AddScoped<IUnitofWork, UnitOfWork>();
+builder.Services.AddScoped<IZoneRepository, ZoneRepository>();
+builder.Services.AddScoped<IBusinesRepository, BusinesRepository>();
+builder.Services.AddScoped<ILeadCustomerRepository, LeadCustomerRepository>();
 
 // 🔹 Add distributed memory cache (required for session)
 builder.Services.AddDistributedMemoryCache();
