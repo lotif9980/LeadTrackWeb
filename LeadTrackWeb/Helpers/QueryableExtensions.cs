@@ -69,5 +69,6 @@ namespace LeadTrackWeb.Helpers
                 return doctorClaim != null ? int.Parse(doctorClaim.Value) : 0;
             }
         }
+       
     }
 }

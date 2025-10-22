@@ -45,34 +45,99 @@ namespace LeadTrackWeb.Controllers
         [HttpPost]
         public IActionResult Save(LeadCustomerSVM model)
         {
-            var data = new LeadCustomer
+            if (!IsValidLeadCustomer(model))
             {
-                Id=model.LeadCustomer.Id,
-                BusinessName=model.LeadCustomer.BusinessName,
-                PersonName=model.LeadCustomer.PersonName,
-                Code=model.LeadCustomer.Code,
-                Phone=model.LeadCustomer.Phone,
-                Address=model.LeadCustomer.Address,
-                ZoneId=model.LeadCustomer.ZoneId,
-                BusinessType=model.LeadCustomer.BusinessType,
-                Note=model.LeadCustomer.Note
-            };
-
-            _unitofWork.LeadCustomerRepository.Save(data);
-            var result= _unitofWork.Complete();
-            if (result > 0)
-            {
-                TempData["Message"] = "✅ Save Successful";
-                TempData["MessageType"] = "success";
-            }
-            else
-            {
-
-                TempData["Message"] = "❌ Save Faild";
+                TempData["Message"] = "❌ Invalid Data";
                 TempData["MessageType"] = "danger";
+                return ReturnLeadCustomer(model);
             }
+
+            if (IsLeadCustomerDuplicate(model))
+            {
+                TempData["Message"] = "❌ Already Added";
+                TempData["MessageType"] = "danger";
+                return ReturnLeadCustomer(model);
+            }
+
+            var leadcustomer = CreateLeadCustomer(model);
+            TempData["Message"] = "✅ Save Successful";
+            TempData["MessageType"] = "success";
+
+
+            return RedirectToAction("Save");
+        }
+
+
+        public IActionResult Delete(int id)
+        {
+            _unitofWork.LeadCustomerRepository.Delete(id);
+            var result= _unitofWork.Complete();
+            SetTempMessage(result > 0, "✅ Save Successful", "❌ Delete Failed");
+
             return RedirectToAction("Index");
         }
 
+        private bool IsValidLeadCustomer(LeadCustomerSVM model)
+        {
+            return !(
+                string.IsNullOrWhiteSpace(model.LeadCustomer.BusinessName) ||
+                string.IsNullOrWhiteSpace(model.LeadCustomer.Phone) ||
+                string.IsNullOrWhiteSpace(model.LeadCustomer.Address) ||
+                model.LeadCustomer.ZoneId <= 0 ||
+                model.LeadCustomer.BusinessType <= 0
+            );
+        }
+        private IActionResult ReturnLeadCustomer(LeadCustomerSVM model)
+        {
+            var vm = new LeadCustomerSVM
+            {
+                LeadCustomer=new LeadCustomer
+                {
+                    Code=_unitofWork.LeadCustomerRepository.GenerateCode(),
+                    BusinessName=model.LeadCustomer.BusinessName,
+                    PersonName=model.LeadCustomer.PersonName,
+                    Phone = model.LeadCustomer.Phone,
+                    Address = model.LeadCustomer.Address,
+                    ZoneId = model.LeadCustomer.ZoneId,
+                    BusinessType = model.LeadCustomer.BusinessType,
+                    Note = model.LeadCustomer.Note
+                },
+                Busines=_unitofWork.BusinesRepository.GetAll(),
+                Zones=_unitofWork.ZoneRepository.GetAll()
+            };
+            return View("Save",vm);
+        }
+
+        private bool IsLeadCustomerDuplicate(LeadCustomerSVM model)
+        {
+            return _unitofWork.LeadCustomerRepository.DuplicateCheck(model.LeadCustomer.Phone);
+        }
+
+        private LeadCustomer CreateLeadCustomer(LeadCustomerSVM model)
+        {
+            var leadCustomer = new LeadCustomer
+            {
+                Id = model.LeadCustomer.Id,
+                BusinessName = model.LeadCustomer.BusinessName,
+                PersonName = model.LeadCustomer.PersonName,
+                Code = model.LeadCustomer.Code,
+                Phone = model.LeadCustomer.Phone,
+                Address = model.LeadCustomer.Address,
+                ZoneId = model.LeadCustomer.ZoneId,
+                BusinessType = model.LeadCustomer.BusinessType,
+                Note = model.LeadCustomer.Note
+            };
+
+            _unitofWork.LeadCustomerRepository.Save(leadCustomer);
+            _unitofWork.Complete();
+            return leadCustomer;
+        }
+
+
+        private void SetTempMessage(bool isSuccess, string successMsg, string failMsg)
+        {
+            TempData["Message"] = isSuccess ? successMsg : failMsg;
+            TempData["MessageType"] = isSuccess ? "success" : "danger";
+        }
     }
 }

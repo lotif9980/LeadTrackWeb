@@ -8,6 +8,8 @@ namespace LeadTrackWeb.Repository
         public IEnumerable<LeadCustomerVM> GetAll();
         public string GenerateCode();
         public void Save(LeadCustomer leadCustomer);
+        public bool DuplicateCheck(string contatNo);
+        public void Delete(int id);
 
     }
 }

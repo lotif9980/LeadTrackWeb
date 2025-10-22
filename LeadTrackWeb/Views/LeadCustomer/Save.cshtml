@@ -116,60 +116,36 @@
 
 
         $("#myForm").on('submit',function(){
-            var name=$("#cName").val().trim();
-            var contactNo=$("#contactNo").val().trim();
+            var bName=$("#bName").val().trim();
+            var phone=$("#phone").val().trim();
             var address=$("#address").val().trim();
-            var fatherName=$("#fatherName").val().trim();
-            var fatherContactNo=$("#fatherContactNo").val().trim();
+            var zoneId=$("#zoneId").val().trim();
+            var businessId=$("#businessId").val().trim();
 
 
             var offset=20;
             var container=$("body");
 
-            if(name==="")offset=createAlert("❌ Name is Required",container,offset)
-            if(contactNo==="")offset=createAlert("❌ Contact No is Required",container,offset)
+            if(bName==="")offset=createAlert("❌ Business Name is Required",container,offset)
+            if(phone==="")offset=createAlert("❌ Contact No is Required",container,offset)
             if(address==="")offset=createAlert("❌ Address is Required",container,offset)
-            if(fatherName==="")offset=createAlert("❌ Father Name is Required",container,offset)
-            if(fatherContactNo==="")offset=createAlert("❌ Father Contact no is Required",container,offset)
+            if(zoneId==="")offset=createAlert("❌ Zone Name is Required",container,offset)
+            if(businessId==="")offset=createAlert("❌ Business Name is Required",container,offset)
 
 
                if($(".field-alert").length >0) return false;
                this.submit();
         });
 
-            $("#showCourseDetails").change(function () {
-                if ($(this).is(":checked")) {
-                    $("#courseFeeSection").slideDown();
-                } else {
-                    $("#courseFeeSection").slideUp();
-                }
-            });
+            // $("#showCourseDetails").change(function () {
+            //     if ($(this).is(":checked")) {
+            //         $("#courseFeeSection").slideDown();
+            //     } else {
+            //         $("#courseFeeSection").slideUp();
+            //     }
+            // });
 
-       function updateDueAmount() {
-        var totalFee = parseFloat($("#totalFee").val()) || 0;
-        var paidAmount = parseFloat($("#paidAmount").val()) || 0;
-        var dueAmount = totalFee - paidAmount;
-        $("#dueAmount").val(dueAmount.toFixed(0));
-       }
-
-      $('#courseId').on('change', function(){
-            var id = $(this).val();
-            if(id){
-                $.get('/Enrollment/GetCourseFee', { courseId: id }, function(fee){
-                    $('#totalFee').val(fee);
-                    updateDueAmount();
-                });
-            } else {
-                $('#totalFee').val(0);
-                updateDueAmount();
-            }
-      });
-
-        $("#totalFee, #paidAmount").on("input", updateDueAmount);
-
-        $("#totalFee, #paidAmount").on("focus", function(){
-            $(this).select();
-        });
+       
 
     })
 </script>

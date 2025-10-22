@@ -49,5 +49,16 @@ namespace LeadTrackWeb.Repository
         {
            _db.LeadCustomers.Add(leadCustomer);
         }
+
+        public bool DuplicateCheck(string contatNo)
+        {
+            return _db.LeadCustomers.Any(x=>x.Phone==contatNo);
+        }
+
+        public void Delete(int id)
+        {
+            var data = _db.LeadCustomers.Find(id);
+            _db.LeadCustomers.Remove(data);
+        }
     }
 }
