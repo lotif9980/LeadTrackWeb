@@ -7,6 +7,7 @@ namespace LeadTrackWeb.ViewModel
     {
         public int Id { get; set; }
         public string? CustomerCode {  get; set; }
+        public string? BusinessType { get; set; }
         public string? BusinessName { get; set; }
         public string? PersonName { get; set; }
         public string? Phone {  get; set; }

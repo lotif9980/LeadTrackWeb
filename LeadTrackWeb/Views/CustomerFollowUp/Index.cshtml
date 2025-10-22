@@ -47,13 +47,13 @@
                             {
                                 <tr>
                                     <td>@count</td>
-                                    <td>@(item.DiscussionDate)</td>
+                                    <td>@(item.DiscussionDate?.ToString("dd-MM-yyyy"))</td>
                                     <td>@item.CustomerCode</td>
-                                    <td>@(item.BusinessName ?? "N/A")</td>
+                                    <td>@item.BusinessName  <br/> @item.BusinessType </td>
                                     <td>@(item.PersonName ?? "N/A")  <br /> @item.Phone</td>
-                                    
-                                    <td>@item.NextFollowUpDate</td>
-                                    <td>@item.NextFollowUpDate</td>
+
+                                    <td>@(item.NextFollowUpDate?.ToString("dd-MM-yyyy"))</td>
+                                    <td>@(item.NextFollowUpDate?.ToString("hh:mm tt"))</td>
                                     <td>@item.LeadStatus</td>
                                     <td>
                                         <div class="d-flex justify-content-center btn-group-sm ">

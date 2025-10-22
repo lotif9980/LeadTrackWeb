@@ -15,11 +15,13 @@ namespace LeadTrackWeb.Repository
         {
             var data = (from lead in _db.LeadCustomerFollowUps
                         join lc in _db.LeadCustomers on lead.CustomerId equals lc.Id
+                        join bt in _db.Business on lc.BusinessType equals bt.Id
                         select new CustomerFollowUpVM
                         {
                           Id=lead.Id,
                           CustomerCode=lc.Code,
                           BusinessName = lc.BusinessName,
+                          BusinessType=bt.BusinesName,
                           PersonName= lc.PersonName,
                           Phone=lc.Phone,
                           DiscussionDate =lead.DiscussionDate,
