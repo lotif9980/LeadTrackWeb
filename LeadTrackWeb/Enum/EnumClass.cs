@@ -3,9 +3,9 @@
    public enum LeadCustomerStatus
    {
         New=1,
-        Contacted=2,
-        Interested=3,
-        Not_Interested=4,
-        Converted=5
-    }
+        Interested = 2,
+        Not_Interested = 3,
+        Contacted =4,
+        Converted = 5
+   }
 }

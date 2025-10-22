@@ -1,9 +1,11 @@
-﻿using LeadTrackWeb.ViewModel;
+﻿using LeadTrackWeb.Models;
+using LeadTrackWeb.ViewModel;
 
 namespace LeadTrackWeb.Repository
 {
     public interface ICustomerFollowUpRepository
     {
         public IEnumerable<CustomerFollowUpVM> GetAll();
+        public void Save(LeadCustomerFollowUp leadCustomerFollowUp);
     }
 }

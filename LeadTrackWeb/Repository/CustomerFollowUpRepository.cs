@@ -1,4 +1,5 @@
 ﻿using LeadTrackWeb.Data;
+using LeadTrackWeb.Models;
 using LeadTrackWeb.ViewModel;
 
 namespace LeadTrackWeb.Repository
@@ -30,6 +31,11 @@ namespace LeadTrackWeb.Repository
                         }).ToList();
 
             return data;
+        }
+
+        public void Save(LeadCustomerFollowUp leadCustomerFollowUp)
+        {
+           _db.LeadCustomerFollowUps.Add(leadCustomerFollowUp);
         }
     }
 }

@@ -1,4 +1,6 @@
-﻿using LeadTrackWeb.Enum;
+﻿using LeadTrackWeb.Controllers;
+using LeadTrackWeb.Enum;
+using LeadTrackWeb.Models;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace LeadTrackWeb.ViewModel
@@ -17,5 +19,11 @@ namespace LeadTrackWeb.ViewModel
         public LeadCustomerStatus LeadStatus { get; set; }
         public string? Notes { get; set; }
         public string? Remarks { get; set; }
+    }
+
+    public class CustomerFollowUpSVM
+    {
+        public LeadCustomerFollowUp LCFollowUp { get; set; }
+        public IEnumerable<LeadCustomerVM> LeadCustomer {  get; set; }
     }
 }

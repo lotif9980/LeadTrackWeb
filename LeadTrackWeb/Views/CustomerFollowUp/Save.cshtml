@@ -1,0 +1,146 @@
+﻿@using LeadTrackWeb.Enum
+@using LeadTrackWeb.Models
+@using LeadTrackWeb.ViewModel
+@model CustomerFollowUpSVM
+
+
+@{
+    ViewData["Title"] = "Follow-Up";
+}
+
+
+<div class="container-fluid mt-3">
+    <form asp-action="Save" id="myForm" method="post">
+        <div class="row d-flex justify-content-center">
+            <!-- Left Column -->
+            <div class="col-md-6">
+                <div class="card mb-3 shadow-sm">
+
+                    <div class="card-header">
+                        <div class="d-flex justify-content-between">
+                            <p>Follow-Up Information</p>
+                            <a class="btn btn-primary btn-sm" asp-action="Index">Exesting Follow-Up</a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+
+                        <div class="mb-3 row">
+                            <label asp-for="LCFollowUp.DiscussionDate" class="col-sm-3 col-form-label">Date</label>
+                            <div class="col-sm-9">
+                                <div class="input-group">
+                                    <input type="text" id="DdateTO" asp-for="LCFollowUp.DiscussionDate"
+                                           class="form-control"
+                                           value="@DateTime.Now.ToString("dd-MM-yyyy")" />
+                                    <span class="input-group-text">
+                                        <i class="fa fa-calendar"></i>
+                                    </span>
+                                </div>
+                                <span asp-validation-for="LCFollowUp.DiscussionDate" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Code -->
+                        <div class="mb-3 row">
+                            <label asp-for="LCFollowUp.CustomerId" class="col-sm-3 col-form-label">Name</label>
+                            <div class="col-sm-9">
+                                <select id="zoneId" asp-for="LCFollowUp.CustomerId" class="form-control leadCustomer-dropdown"
+                                        asp-items="@(new SelectList(Model.LeadCustomer, "Id", "BusinessName"))">
+                                    <option value="">---Select Business---</option>
+                                </select>
+                                <span asp-validation-for="LCFollowUp.CustomerId" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 row">
+                            <label asp-for="LCFollowUp.NextFollowUpDate" class="col-sm-3 col-form-label">NextFollowUp Date</label>
+                            <div class="col-sm-9">
+                                <div class="input-group">
+                                    <input asp-for="LCFollowUp.NextFollowUpDate" type="text" class="form-control" id="NextFollowUp" />
+                                    <span class="input-group-text">
+                                        <i class="fa fa-calendar"></i>
+                                    </span>
+                                </div>
+                                <span asp-validation-for="LCFollowUp.NextFollowUpDate" class="text-danger"></span>
+                            </div>
+                        </div>
+
+
+                        <div class="mb-3 row">
+                            <label asp-for="LCFollowUp.LeadStatus" class="col-sm-3 col-form-label">Lead Status</label>
+                            <div class="col-sm-9">
+                                <select asp-for="LCFollowUp.LeadStatus"
+                                        class="form-control"
+                                        asp-items="Html.GetEnumSelectList<LeadCustomerStatus>()">
+                                    <option value="">-- Select Status --</option>
+                                </select>
+                                <span asp-validation-for="LCFollowUp.LeadStatus" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 row">
+                            <label asp-for="LCFollowUp.Notes" class="col-sm-3 col-form-label">Notes</label>
+                            <div class="col-sm-9">
+                                <input asp-for="LCFollowUp.Notes" class="form-control" id="businesName">
+                                <span asp-validation-for="LCFollowUp.Notes" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="reset" class="btn btn-danger">Reset</button>
+                            <button type="submit" class="btn btn-warning">Save</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+
+    $(function () {
+        $("#NextFollowUp").datetimepicker({
+            dateFormat: "dd-mm-yy",
+            timeFormat: "HH:mm",
+            changeMonth: true,
+            changeYear: true
+        }).datetimepicker("setDate", new Date()); 
+
+        $(".input-group-text").click(function () {
+            $("#NextFollowUp").focus();
+        });
+    });
+
+    $(function () {
+        $("#DdateTO").datepicker({
+            dateFormat: "dd-mm-yy",
+            changeMonth: true,
+            changeYear: true
+        });
+
+        $(".input-group-text").click(function () {
+            $("#DdateTO").focus();
+        });
+    });
+
+    $(document).ready(function(){
+        $(".leadCustomer-dropdown").select2({ width: '100%', allowClear: true });
+        $(document).on('select2:open', () => { document.querySelector('.select2-search__field').focus(); });
+         
+
+        $("#myForm").on('submit',function(){
+            var businesName=$("#businesName").val().trim();
+
+            var offset=20;
+            var container=$("body");
+
+            if(businesName==="")offset=createAlert("❌ Busines Name is Required",container,offset)
+
+
+               if($(".field-alert").length >0) return false;
+               this.submit();
+        });
+    })
+</script>
