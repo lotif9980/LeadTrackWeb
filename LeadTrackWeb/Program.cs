@@ -14,6 +14,7 @@ builder.Services.AddScoped<IUnitofWork, UnitOfWork>();
 builder.Services.AddScoped<IZoneRepository, ZoneRepository>();
 builder.Services.AddScoped<IBusinesRepository, BusinesRepository>();
 builder.Services.AddScoped<ILeadCustomerRepository, LeadCustomerRepository>();
+builder.Services.AddScoped<ICustomerFollowUpRepository, CustomerFollowUpRepository>();
 
 // 🔹 Add distributed memory cache (required for session)
 builder.Services.AddDistributedMemoryCache();

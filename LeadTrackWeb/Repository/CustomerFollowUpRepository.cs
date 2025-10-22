@@ -1,0 +1,33 @@
+﻿using LeadTrackWeb.Data;
+using LeadTrackWeb.ViewModel;
+
+namespace LeadTrackWeb.Repository
+{
+    public class CustomerFollowUpRepository : ICustomerFollowUpRepository
+    {
+        protected readonly Db _db;
+        public CustomerFollowUpRepository(Db db)
+        {
+            _db = db;
+        }
+
+        public IEnumerable<CustomerFollowUpVM> GetAll()
+        {
+            var data = (from lead in _db.LeadCustomerFollowUps
+                        join lc in _db.LeadCustomers on lead.CustomerId equals lc.Id
+                        select new CustomerFollowUpVM
+                        {
+                          Id=lead.Id,
+                          CustomerCode=lc.Code,
+                          BusinessName = lc.BusinessName,
+                          PersonName= lc.PersonName,
+                          Phone=lc.Phone,
+                          DiscussionDate =lead.DiscussionDate,
+                          NextFollowUpDate=lead.NextFollowUpDate,
+                          LeadStatus=lead.LeadStatus,
+                        }).ToList();
+
+            return data;
+        }
+    }
+}
