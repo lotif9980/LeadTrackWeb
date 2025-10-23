@@ -16,12 +16,12 @@ namespace LeadTrackWeb.Controllers
         }
 
 
-        public IActionResult Index(int page=1, int pageSize=10)
+        public IActionResult Index()
         {
-            var zone=_unitofWork.ZoneRepository.GetAll()
-                    .OrderBy(x=>x.Id)
-                    .AsQueryable()
-                    .ToPagedList(page,pageSize);
+            var zone = _unitofWork.ZoneRepository.GetAll()
+                    .OrderBy(x => x.Id)
+                    .AsQueryable();
+                    
             return View(zone);
         }
 

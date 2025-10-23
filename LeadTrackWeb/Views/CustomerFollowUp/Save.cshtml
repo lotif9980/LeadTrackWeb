@@ -100,13 +100,13 @@
 
 <script>
 
-    $(function () {
+       $(function () {
         $("#NextFollowUp").datetimepicker({
             dateFormat: "dd-mm-yy",
-            timeFormat: "HH:mm",
+            timeFormat: "hh:mm tt", // ✅ 12-hour format with AM/PM
             changeMonth: true,
             changeYear: true
-        }).datetimepicker("setDate", new Date()); 
+        }).datetimepicker("setDate", new Date());
 
         $(".input-group-text").click(function () {
             $("#NextFollowUp").focus();
