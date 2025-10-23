@@ -18,10 +18,10 @@
             <!-- 🔹 Filter + Search Bar -->
             <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
                 <div class="d-flex flex-wrap align-items-center gap-2">
-                    <input type="text" id="searchBox" class="form-control form-control-sm"
+                    <input type="text" id="searchBox" class="form-control "
                            placeholder="🔍 Search Lead Customer" style="width:220px;" />
 
-                    <div class="btn-group btn-group-sm" role="group">
+                    <div class="btn-group " role="group">
                         <button class="btn btn-outline-secondary filter-btn active" data-status="0">All</button>
                         <button class="btn btn-outline-primary filter-btn" data-status="1">New</button>
                         <button class="btn btn-outline-info filter-btn" data-status="2">Interested</button>
@@ -32,7 +32,7 @@
                 </div>
 
                 <a asp-controller="CustomerFollowUp" asp-action="Save"
-                   class="btn btn-sm btn-primary shadow-sm">
+                   class="btn  btn-primary shadow-sm">
                     <i class="fa fa-plus me-1"></i> Add
                 </a>
             </div>
@@ -62,7 +62,7 @@
                         {
                             <tr>
                                 <td class="text-center">@count</td>
-                                <td>@(item.DiscussionDate?.ToString("dd-MM-yyyy"))</td>
+                                <td class="text-center align-middle">@(item.DiscussionDate?.ToString("dd-MM-yyyy"))</td>
                                 <td>
                                     <div class="fw-semibold">@item.BusinessName</div>
                                     <small class="text-muted">@item.BusinessType (@item.CustomerCode)</small>
@@ -71,15 +71,15 @@
                                     <div>@(item.PersonName ?? "N/A")</div>
                                     <small class="text-muted"><i class="fa fa-phone me-1"></i>@item.Phone</small>
                                 </td>
-                                <td>@(item.NextFollowUpDate?.ToString("dd-MM-yyyy"))</td>
-                                <td>@(item.NextFollowUpDate?.ToString("hh:mm tt"))</td>
-                                <td class="text-center">
+                                <td class="text-center align-middle">@(item.NextFollowUpDate?.ToString("dd-MM-yyyy"))</td>
+                                <td class="text-center align-middle">@(item.NextFollowUpDate?.ToString("hh:mm tt"))</td>
+                                <td class="text-center align-middle">
                                     
                                     @item.LeadStatus
                                
                                 </td>
-                                <td class="text-center">
-                                    <div class="btn-group btn-group-sm">
+                                <td class="text-center align-middle">
+                                    <div class="btn-group btn-group-sm ">
                                         <a asp-route-id="@item.Id" asp-controller="CustomerFollowUp" asp-action="Edit"
                                            class="btn btn-outline-primary"><i class="fa fa-edit"></i></a>
                                         <a asp-route-id="@item.Id" asp-controller="CustomerFollowUp" asp-action="Delete"
