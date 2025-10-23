@@ -59,7 +59,7 @@ namespace LeadTrackWeb.Controllers
             }
 
 
-              var createLeadCustomer = CreateLeadCustomer(model);
+              var createLeadCustomer = CreateLeadFollowup(model);
               TempData["Message"] = "✅ Save Successful";
               TempData["MessageType"] = "success";
             
@@ -67,7 +67,7 @@ namespace LeadTrackWeb.Controllers
         }
 
         #region Save Validation Start
-        private LeadCustomerFollowUp CreateLeadCustomer(CustomerFollowUpSVM model)
+        private LeadCustomerFollowUp CreateLeadFollowup(CustomerFollowUpSVM model)
         {
             var data = new LeadCustomerFollowUp
             {
@@ -75,7 +75,7 @@ namespace LeadTrackWeb.Controllers
                 DiscussionDate = model.LCFollowUp.DiscussionDate,
                 NextFollowUpDate = model.LCFollowUp.NextFollowUpDate,
                 LeadStatus = model.LCFollowUp.LeadStatus,
-                Notes = model.LCFollowUp.Notes,
+                Notes = "Create From Save",
                 Remarks = model.LCFollowUp.Remarks,
             };
             _unitofWork.CustomerFollowUpRepository.Save(data);

@@ -60,9 +60,10 @@ namespace LeadTrackWeb.Controllers
             }
 
             var leadcustomer = CreateLeadCustomer(model);
+            CreateLeadFollowup(leadcustomer, model); // pass both
+
             TempData["Message"] = "✅ Save Successful";
             TempData["MessageType"] = "success";
-
 
             return RedirectToAction("Save");
         }
@@ -113,6 +114,8 @@ namespace LeadTrackWeb.Controllers
             return _unitofWork.LeadCustomerRepository.DuplicateCheck(model.LeadCustomer.Phone);
         }
 
+      
+
         private LeadCustomer CreateLeadCustomer(LeadCustomerSVM model)
         {
             var leadCustomer = new LeadCustomer
@@ -131,6 +134,24 @@ namespace LeadTrackWeb.Controllers
             _unitofWork.LeadCustomerRepository.Save(leadCustomer);
             _unitofWork.Complete();
             return leadCustomer;
+        }
+
+        private LeadCustomerFollowUp CreateLeadFollowup(LeadCustomer leadCustomer, LeadCustomerSVM model)
+        {
+            var data = new LeadCustomerFollowUp
+            {
+                CustomerId = leadCustomer.Id,
+                DiscussionDate = DateTime.Now,
+                NextFollowUpDate = DateTime.Now,
+                LeadStatus = Enum.LeadCustomerStatus.New,
+                Notes = "Initial Entry",
+                Remarks = model.LeadCustomer.Note
+            };
+
+            _unitofWork.CustomerFollowUpRepository.Save(data);
+            _unitofWork.Complete();
+
+            return data;
         }
 
 
