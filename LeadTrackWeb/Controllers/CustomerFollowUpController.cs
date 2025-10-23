@@ -1,8 +1,12 @@
-﻿using LeadTrackWeb.Helpers;
+﻿using LeadTrackWeb.Enum;
+using LeadTrackWeb.Helpers;
 using LeadTrackWeb.Models;
 using LeadTrackWeb.Repository;
 using LeadTrackWeb.ViewModel;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using System.ComponentModel;
+using System.Reflection;
 
 namespace LeadTrackWeb.Controllers
 {
@@ -21,6 +25,16 @@ namespace LeadTrackWeb.Controllers
                     .OrderByDescending(x=>x.Id)
                     .AsQueryable()
                     .ToPagedList(page, pageSize);
+
+            ViewBag.LeadStatusList = System.Enum.GetValues(typeof(LeadCustomerStatus))
+            .Cast<LeadCustomerStatus>()
+            .Select(e => new SelectListItem
+            {
+                Value = ((int)e).ToString(),
+                Text = e.ToString().Replace("_", " ")
+            }).ToList();
+
+
             return View(data);
         }
 
@@ -72,7 +86,7 @@ namespace LeadTrackWeb.Controllers
         private bool IsValidationFollowup(CustomerFollowUpSVM model)
         {
             return !(model.LCFollowUp.CustomerId <= 0 ||
-                    !model.LCFollowUp.DiscussionDate.HasValue ||
+                    
                      !model.LCFollowUp.NextFollowUpDate.HasValue ||
                      model.LCFollowUp.LeadStatus <= 0);
         }
@@ -112,5 +126,38 @@ namespace LeadTrackWeb.Controllers
             TempData["Message"] = isSuccess ? successMsg : failMsg;
             TempData["MessageType"] = isSuccess ? "success" : "danger";
         }
+
+        [HttpPost]
+        public IActionResult SaveFromModal(CustomerFollowUpSVM model)
+        {
+            try
+            {
+                if (!IsValidationFollowup(model))
+                {
+                    return Json(new { success = false, message = "Invalid data" });
+                }
+
+                var newFollowUp = new LeadCustomerFollowUp
+                {
+                    CustomerId = model.LCFollowUp.CustomerId,
+                    DiscussionDate = DateTime.Now, 
+                    NextFollowUpDate = model.LCFollowUp.NextFollowUpDate,
+                    LeadStatus = model.LCFollowUp.LeadStatus,
+                    Remarks = model.LCFollowUp.Remarks,
+                    Notes = "Updated from modal", 
+                };
+
+                _unitofWork.CustomerFollowUpRepository.Save(newFollowUp);
+                _unitofWork.Complete();
+
+                return Json(new { success = true });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message });
+            }
+        }
+
+      
     }
 }

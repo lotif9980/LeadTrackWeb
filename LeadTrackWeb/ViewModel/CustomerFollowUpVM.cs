@@ -1,6 +1,7 @@
 ﻿using LeadTrackWeb.Controllers;
 using LeadTrackWeb.Enum;
 using LeadTrackWeb.Models;
+using Microsoft.AspNetCore.Http.Metadata;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace LeadTrackWeb.ViewModel
@@ -8,6 +9,7 @@ namespace LeadTrackWeb.ViewModel
     public class CustomerFollowUpVM
     {
         public int Id { get; set; }
+        public int? CustomerId { get; set; }
         public string? CustomerCode {  get; set; }
         public string? BusinessType { get; set; }
         public string? BusinessName { get; set; }

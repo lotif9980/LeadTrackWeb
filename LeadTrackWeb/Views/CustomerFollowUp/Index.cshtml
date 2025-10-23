@@ -29,7 +29,6 @@
                             <tr>
                                 <th style="width: 10px">Sl</th>
                                 <th>Date</th>
-                                
                                 <th>Business Name</th>
                                 <th>Person Name </th>
                                 <th>Next Call Date</th>
@@ -72,11 +71,10 @@
                                                asp-controller="CustomerFollowUp" asp-action="Delete">
                                                 <i class="fa fa-trash"></i>
                                             </a>
-                                            <a class="btn btn-outline-info ms-2"
-                                                asp-route-id="@item.Id"
-                                               asp-controller="CustomerFollowUp" asp-action="UpdateStatus">
+                                            <a class="btn btn-outline-info ms-2 updateStatusBtn"
+                                               data-customer-id="@item.CustomerId">
                                                 <i class="fa fa-rotate-right"></i>
-                                           </a>
+                                            </a>
                                         </div>
                                     </td>
                                 </tr>
@@ -97,8 +95,119 @@
 </div>
 
 
+
+
+<!-- Update Status Modal -->
+<div class="modal fade" id="updateStatusModal" tabindex="-1" aria-labelledby="updateStatusLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form id="updateStatusForm">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="updateStatusLabel">Update Lead Status</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="followUpId" name="Id" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Lead Status</label>
+                        <select id="leadStatus" name="LeadStatus" class="form-select" required>
+                            <option value="">-- Select Status --</option>
+                            @foreach (var status in (List<SelectListItem>)ViewBag.LeadStatusList)
+                            {
+                                <option value="@status.Value">@status.Text</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Next Follow-Up Date</label>
+                        <input type="text" id="nextDate" name="NextFollowUpDate" class="form-control NextFollowUpDate" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Remarks</label>
+                        <textarea id="remarks" name="Remarks" class="form-control" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
 <script>
+
+    $(function () {
+        $(".NextFollowUpDate").datetimepicker({
+            dateFormat: "dd-mm-yy",
+            timeFormat: "HH:mm",
+            changeMonth: true,
+            changeYear: true
+        }).datetimepicker("setDate", new Date());
+
+        $(".input-group-text").click(function () {
+            $(".NextFollowUpDate").focus();
+        });
+    });
+
     $(document).ready(function () {
+
+  
+        $(document).on('click', '.updateStatusBtn', function () {
+            var customerId = $(this).data('customer-id');
+            $('#followUpId').val(customerId); 
+            $('#updateStatusModal').modal('show');
+        });
+
+     
+        $('#updateStatusForm').on('submit', function (e) {
+            e.preventDefault();
+
+            var formData = {
+                Id: $('#followUpId').val(),
+                LeadStatus: $('#leadStatus').val(),
+                NextFollowUpDate: $('#nextDate').val(),
+                Remarks: $('#remarks').val()
+            };
+
+            $.ajax({
+                url: '/CustomerFollowUp/SaveFromModal', 
+                type: 'POST',
+                data: {
+                    LCFollowUp: {
+                        CustomerId: $('#followUpId').val(), 
+                        LeadStatus: $('#leadStatus').val(),
+                        NextFollowUpDate: $('#nextDate').val(),
+                        Remarks: $('#remarks').val()
+                    }
+                },
+                success: function (response) {
+                    if (response.success) {
+                        alert('✅ Follow-up saved successfully!');
+                        $('#updateStatusModal').modal('hide');
+                        location.reload();
+                    } else {
+                        alert('❌ ' + (response.message || 'Save failed!'));
+                    }
+                },
+                error: function () {
+                    alert('⚠️ Something went wrong!');
+                }
+            });
+        });
+
+    });
+
+
+    $(document).ready(function () {
+
 
 
 

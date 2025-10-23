@@ -30,6 +30,7 @@ namespace LeadTrackWeb.Repository
                           DiscussionDate =lead.DiscussionDate,
                           NextFollowUpDate=lead.NextFollowUpDate,
                           LeadStatus=lead.LeadStatus,
+                          CustomerId=lead.CustomerId
                         }).ToList();
 
             return data;
@@ -47,5 +48,9 @@ namespace LeadTrackWeb.Repository
             _db.LeadCustomerFollowUps.Remove(data);
         }
 
+        public LeadCustomerFollowUp GetById(int id)
+        {
+            return _db.LeadCustomerFollowUps.Find(id);
+        }
     }
 }
