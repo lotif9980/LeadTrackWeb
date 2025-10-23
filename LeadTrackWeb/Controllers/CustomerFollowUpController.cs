@@ -19,24 +19,47 @@ namespace LeadTrackWeb.Controllers
         }
 
 
-        public IActionResult Index(int page=1, int pageSize=10)
+        [HttpGet]
+        public IActionResult Index(int? status = 0, int page = 1, int pageSize = 10)
         {
-            var data=_unitofWork.CustomerFollowUpRepository.GetAll()
-                    .OrderByDescending(x=>x.Id)
-                    .AsQueryable()
-                    .ToPagedList(page, pageSize);
+            // Step 1: সব follow-up load করো
+            var allData = _unitofWork.CustomerFollowUpRepository.GetAll()
+                            .OrderByDescending(x => x.Id)
+                            .AsQueryable();
 
-            ViewBag.LeadStatusList = System.Enum.GetValues(typeof(LeadCustomerStatus))
-            .Cast<LeadCustomerStatus>()
-            .Select(e => new SelectListItem
+            // Step 2: প্রত্যেক CustomerId অনুযায়ী latest follow-up record বাছাই করা
+            var latestData = allData
+                .GroupBy(x => x.CustomerId)
+                .Select(g => g.OrderByDescending(x => x.Id).FirstOrDefault())  // Latest entry per customer
+                .AsQueryable();
+
+            // Step 3: Filter by status (if not "All")
+            if (status.HasValue && status.Value > 0)
             {
-                Value = ((int)e).ToString(),
-                Text = e.ToString().Replace("_", " ")
-            }).ToList();
+                var leadStatusEnum = (LeadCustomerStatus)status.Value;
+                latestData = latestData.Where(x => x.LeadStatus == leadStatusEnum);
+            }
 
+            // Step 4: Pagination
+            var pagedData = latestData
+                            .OrderByDescending(x => x.Id)
+                            .ToPagedList(page, pageSize);
 
-            return View(data);
+            // Step 5: ViewBag
+            ViewBag.LeadStatusList = System.Enum.GetValues(typeof(LeadCustomerStatus))
+                .Cast<LeadCustomerStatus>()
+                .Select(e => new SelectListItem
+                {
+                    Value = ((int)e).ToString(),
+                    Text = e.ToString().Replace("_", " ")
+                }).ToList();
+
+            ViewBag.CurrentStatus = status ?? 0;
+
+            return View(pagedData);
         }
+
+        
 
         [HttpGet]
         public IActionResult Save()
@@ -158,6 +181,31 @@ namespace LeadTrackWeb.Controllers
             }
         }
 
-      
+        [HttpGet]
+        public IActionResult FilterByStatus(int? status)
+        {
+            var data = _unitofWork.CustomerFollowUpRepository.GetAll()
+                        .OrderByDescending(x => x.Id)
+                        .AsQueryable();
+
+            if (status.HasValue && status.Value > 0)
+            {
+                var leadStatusEnum = (LeadCustomerStatus)status.Value;
+                data = data.Where(x => x.LeadStatus == leadStatusEnum);
+            }
+
+            var result = data.Select(x => new
+            {
+                x.Id,
+                x.CustomerId,
+                x.LeadStatus,
+                x.NextFollowUpDate,
+                x.DiscussionDate,
+                LeadStatusText = ((LeadCustomerStatus)x.LeadStatus).ToString(),
+                
+            }).ToList();
+
+            return Json(result);
+        }
     }
 }
