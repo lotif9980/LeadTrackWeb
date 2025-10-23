@@ -207,5 +207,24 @@ namespace LeadTrackWeb.Controllers
 
             return Json(result);
         }
+
+
+        [HttpGet]
+        public IActionResult GetCustomerHistory(int customerId)
+        {
+            var history = _unitofWork.CustomerFollowUpRepository.GetAll()
+                            .Where(x => x.CustomerId == customerId)
+                            .OrderByDescending(x => x.Id)
+                            .Select(x => new
+                            {
+                                discussionDate = x.DiscussionDate,
+                                nextFollowUpDate = x.NextFollowUpDate,
+                                leadStatus = x.LeadStatus.ToString(),
+                                remarks = x.Remarks
+                            })
+                            .ToList();
+
+            return Json(history);
+        }
     }
 }

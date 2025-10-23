@@ -1,6 +1,12 @@
 ﻿@using LeadTrackWeb.ViewModel
 @model LeadTrackWeb.ViewModels.PagedResult<CustomerFollowUpVM>
 
+    <style>
+        .bg-primary-opacity {
+        background-color: rgba(13, 110, 253, 0.6) !important;
+        color: #fff;
+    }
+    </style>
 @{
     ViewData["Title"] = "Lead Follow-Up";
 }
@@ -20,6 +26,7 @@
                         <button class="btn btn-outline-primary filter-btn" data-status="1">New</button>
                         <button class="btn btn-outline-info filter-btn" data-status="2">Interested</button>
                         <button class="btn btn-outline-warning filter-btn" data-status="3">Not Interested</button>
+                        <button class="btn btn-outline-info filter-btn" data-status="4">Connected</button>
                         <button class="btn btn-outline-success filter-btn" data-status="5">Converted</button>
                     </div>
                 </div>
@@ -71,18 +78,23 @@
                                     @item.LeadStatus
                                
                                 </td>
-                            <td class="text-center">
-                                <div class="btn-group btn-group-sm">
-                                    <a asp-route-id="@item.Id" asp-controller="CustomerFollowUp" asp-action="Edit"
-                                       class="btn btn-outline-primary"><i class="fa fa-edit"></i></a>
-                                    <a asp-route-id="@item.Id" asp-controller="CustomerFollowUp" asp-action="Delete"
-                                       class="btn btn-outline-danger"><i class="fa fa-trash"></i></a>
-                                    <button type="button" class="btn btn-outline-info updateStatusBtn"
-                                            data-customer-id="@item.CustomerId">
-                                        <i class="fa fa-rotate-right"></i>
-                                    </button>
-                                </div>
-                            </td>
+                                <td class="text-center">
+                                    <div class="btn-group btn-group-sm">
+                                        <a asp-route-id="@item.Id" asp-controller="CustomerFollowUp" asp-action="Edit"
+                                           class="btn btn-outline-primary"><i class="fa fa-edit"></i></a>
+                                        <a asp-route-id="@item.Id" asp-controller="CustomerFollowUp" asp-action="Delete"
+                                           class="btn btn-outline-danger"><i class="fa fa-trash"></i></a>
+                                        <button type="button" class="btn btn-outline-info updateStatusBtn"
+                                                data-customer-id="@item.CustomerId">
+                                            <i class="fa fa-rotate-right"></i>
+                                        </button>
+                                        <a href="javascript:void(0)"
+                                           class="btn btn-outline-primary viewDetailsBtn"
+                                           data-customer-id="@item.CustomerId">
+                                            <i class="bi bi-card-checklist"></i>
+                                        </a>
+                                    </div>
+                                </td>
                         </tr>
                                                 count++;
                         }
@@ -97,12 +109,46 @@
     </div>
 </div>
 
+
+
+<!-- Customer Follow-up Details Modal -->
+<div class="modal fade" id="followupDetailsModal" tabindex="-1" aria-labelledby="followupDetailsLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="followupDetailsLabel">Customer Follow-up History</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table table-bordered table-hover text-center">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Discussion Date</th>
+                            <th>Next Follow-up</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="followupDetailsBody">
+                        <tr>
+                            <td colspan="5" class="text-muted">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
 <!-- 🔹 Update Status Modal -->
 <div class="modal fade" id="updateStatusModal" tabindex="-1" aria-labelledby="updateStatusLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow">
             <form id="updateStatusForm">
-                <div class="modal-header bg-primary text-white py-2">
+                <div class="modal-header bg-primary-opacity py-2">
                     <h6 class="modal-title" id="updateStatusLabel">
                         <i class="fa fa-rotate-right me-1"></i> Update Lead Status
                     </h6>
@@ -195,6 +241,57 @@
 
 
 <script>
+       $(document).on('click', '.viewDetailsBtn', function () {
+        var customerId = $(this).data('customer-id');
+        console.log("🟢 Customer ID:", customerId);
+
+        $('#followupDetailsModal').modal('show');
+        $('#followupDetailsBody').html('<tr><td colspan="5" class="text-muted">Loading...</td></tr>');
+
+        $.ajax({
+            url: '/CustomerFollowUp/GetCustomerHistory',
+            type: 'GET',
+            data: { customerId: customerId },
+            success: function (data) {
+                console.log("✅ Data received:", data);
+
+                if (data && data.length > 0) {
+                    let rows = '';
+                    data.forEach((item, index) => {
+                        rows += `
+                            <tr>
+                                <td>${index + 1}</td>
+                                <td>${formatDate(item.discussionDate)}</td>
+                                <td>${formatDate(item.nextFollowUpDate)}</td>
+                                <td><span class="badge bg-info">${item.leadStatus}</span></td>
+                                <td>${item.remarks ?? ''}</td>
+                            </tr>`;
+                    });
+                    $('#followupDetailsBody').html(rows);
+                } else {
+                    $('#followupDetailsBody').html('<tr><td colspan="5" class="text-danger">No records found!</td></tr>');
+                }
+            },
+            error: function (xhr) {
+                console.error("❌ AJAX Error:", xhr);
+                $('#followupDetailsBody').html('<tr><td colspan="5" class="text-danger">Error loading data!</td></tr>');
+            }
+        });
+    });
+
+
+    function formatDate(dateStr) {
+        if (!dateStr) return '';
+        const d = new Date(dateStr);
+        if (isNaN(d.getTime())) return '';
+        return d.toLocaleDateString('en-GB', { 
+            day: '2-digit', 
+            month: '2-digit', 
+            year: 'numeric' 
+        }).replace(/\//g, '-'); // 🔹 "/" কে "-" এ পরিবর্তন করা হলো
+    }
+
+
 
      $(document).on('click', '.filter-btn', function () {
         var status = $(this).data('status');

@@ -30,7 +30,8 @@ namespace LeadTrackWeb.Repository
                           DiscussionDate =lead.DiscussionDate,
                           NextFollowUpDate=lead.NextFollowUpDate,
                           LeadStatus=lead.LeadStatus,
-                          CustomerId=lead.CustomerId
+                          CustomerId=lead.CustomerId,
+                          Remarks=lead.Remarks
                         }).ToList();
 
             return data;
