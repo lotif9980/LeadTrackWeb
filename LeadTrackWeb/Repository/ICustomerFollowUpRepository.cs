@@ -7,5 +7,6 @@ namespace LeadTrackWeb.Repository
     {
         public IEnumerable<CustomerFollowUpVM> GetAll();
         public void Save(LeadCustomerFollowUp leadCustomerFollowUp);
+        public void Delete(int id);
     }
 }

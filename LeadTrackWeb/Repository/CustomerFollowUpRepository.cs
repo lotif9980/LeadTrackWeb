@@ -12,6 +12,8 @@ namespace LeadTrackWeb.Repository
             _db = db;
         }
 
+      
+
         public IEnumerable<CustomerFollowUpVM> GetAll()
         {
             var data = (from lead in _db.LeadCustomerFollowUps
@@ -37,5 +39,13 @@ namespace LeadTrackWeb.Repository
         {
            _db.LeadCustomerFollowUps.Add(leadCustomerFollowUp);
         }
+
+
+        public void Delete(int id)
+        {
+            var data = _db.LeadCustomerFollowUps.Find(id);
+            _db.LeadCustomerFollowUps.Remove(data);
+        }
+
     }
 }

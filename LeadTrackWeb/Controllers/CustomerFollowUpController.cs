@@ -37,31 +37,80 @@ namespace LeadTrackWeb.Controllers
         [HttpPost]
         public IActionResult Save(CustomerFollowUpSVM model)
         {
+            if (!IsValidationFollowup(model))
+            {
+                TempData["Message"] = "❌ Invalid Data";
+                TempData["MessageType"] = "danger";
+                return ReturnLeadCustomerFolloup(model);
+            }
+
+
+              var createLeadCustomer = CreateLeadCustomer(model);
+              TempData["Message"] = "✅ Save Successful";
+              TempData["MessageType"] = "success";
+            
+            return RedirectToAction("Save");
+        }
+
+        #region Save Validation Start
+        private LeadCustomerFollowUp CreateLeadCustomer(CustomerFollowUpSVM model)
+        {
             var data = new LeadCustomerFollowUp
             {
-                CustomerId=model.LCFollowUp.CustomerId,
-                DiscussionDate=model.LCFollowUp.DiscussionDate,
-                NextFollowUpDate=model.LCFollowUp.NextFollowUpDate,
-                LeadStatus=model.LCFollowUp.LeadStatus,
-                Notes=model.LCFollowUp.Notes,
-                Remarks=model.LCFollowUp.Remarks,
+                CustomerId = model.LCFollowUp.CustomerId,
+                DiscussionDate = model.LCFollowUp.DiscussionDate,
+                NextFollowUpDate = model.LCFollowUp.NextFollowUpDate,
+                LeadStatus = model.LCFollowUp.LeadStatus,
+                Notes = model.LCFollowUp.Notes,
+                Remarks = model.LCFollowUp.Remarks,
+            };
+            _unitofWork.CustomerFollowUpRepository.Save(data);
+            var result = _unitofWork.Complete();
+
+            return data;
+        }
+        private bool IsValidationFollowup(CustomerFollowUpSVM model)
+        {
+            return !(model.LCFollowUp.CustomerId <= 0 ||
+                    !model.LCFollowUp.DiscussionDate.HasValue ||
+                     !model.LCFollowUp.NextFollowUpDate.HasValue ||
+                     model.LCFollowUp.LeadStatus <= 0);
+        }
+
+        private IActionResult ReturnLeadCustomerFolloup(CustomerFollowUpSVM model)
+        {
+            var vm = new CustomerFollowUpSVM
+            {
+                LCFollowUp=new LeadCustomerFollowUp
+                {
+                   DiscussionDate=model.LCFollowUp.DiscussionDate,
+                   CustomerId=model.LCFollowUp.CustomerId,
+                   NextFollowUpDate=model.LCFollowUp.NextFollowUpDate,
+                   LeadStatus=model.LCFollowUp.LeadStatus,
+                   Notes=model.LCFollowUp.Notes,
+                   Remarks=model.LCFollowUp.Remarks
+                },
+                 LeadCustomer = _unitofWork.LeadCustomerRepository.GetAll()
             };
 
-            _unitofWork.CustomerFollowUpRepository.Save(data);
-            var result= _unitofWork.Complete();
-            if (result > 0)
-            {
-                TempData["Message"] = "✅ Save Successful";
-                TempData["MessageType"] = "success";
-            }
-            else
-            {
+            return View("Save", vm);
+        }
+        #endregion Save validation End
 
-                TempData["Message"] = "❌ save Faild";
-                TempData["MessageType"] = "danger";
-            }
+        public IActionResult Delete(int id)
+        {
+            _unitofWork.CustomerFollowUpRepository.Delete(id);
+           var result=  _unitofWork.Complete();
+
+            SetTempMessage(result > 0, "✅ Save Successful", "❌ Delete Failed");
+
             return RedirectToAction("Index");
         }
 
+        private void SetTempMessage(bool isSuccess, string successMsg, string failMsg)
+        {
+            TempData["Message"] = isSuccess ? successMsg : failMsg;
+            TempData["MessageType"] = isSuccess ? "success" : "danger";
+        }
     }
 }

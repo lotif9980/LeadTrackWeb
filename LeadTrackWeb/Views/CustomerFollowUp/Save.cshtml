@@ -43,7 +43,7 @@
                         <div class="mb-3 row">
                             <label asp-for="LCFollowUp.CustomerId" class="col-sm-3 col-form-label">Name</label>
                             <div class="col-sm-9">
-                                <select id="zoneId" asp-for="LCFollowUp.CustomerId" class="form-control leadCustomer-dropdown"
+                                <select id="businessName" asp-for="LCFollowUp.CustomerId" class="form-control leadCustomer-dropdown"
                                         asp-items="@(new SelectList(Model.LeadCustomer, "Id", "BusinessName"))">
                                     <option value="">---Select Business---</option>
                                 </select>
@@ -68,7 +68,7 @@
                         <div class="mb-3 row">
                             <label asp-for="LCFollowUp.LeadStatus" class="col-sm-3 col-form-label">Lead Status</label>
                             <div class="col-sm-9">
-                                <select asp-for="LCFollowUp.LeadStatus"
+                                <select asp-for="LCFollowUp.LeadStatus" id="statusId"
                                         class="form-control"
                                         asp-items="Html.GetEnumSelectList<LeadCustomerStatus>()">
                                     <option value="">-- Select Status --</option>
@@ -80,7 +80,7 @@
                         <div class="mb-3 row">
                             <label asp-for="LCFollowUp.Notes" class="col-sm-3 col-form-label">Notes</label>
                             <div class="col-sm-9">
-                                <input asp-for="LCFollowUp.Notes" class="form-control" id="businesName">
+                                <input asp-for="LCFollowUp.Notes" class="form-control" id="note">
                                 <span asp-validation-for="LCFollowUp.Notes" class="text-danger"></span>
                             </div>
                         </div>
@@ -131,12 +131,13 @@
          
 
         $("#myForm").on('submit',function(){
-            var businesName=$("#businesName").val().trim();
-
+            var businessName=$("#businessName").val().trim();
+            var statusId=$("#statusId").val().trim();
             var offset=20;
             var container=$("body");
 
-            if(businesName==="")offset=createAlert("❌ Busines Name is Required",container,offset)
+            if(businessName==="")offset=createAlert("❌ Busines Name is Required",container,offset)
+            if(statusId==="")offset=createAlert("❌ Status Required",container,offset)
 
 
                if($(".field-alert").length >0) return false;

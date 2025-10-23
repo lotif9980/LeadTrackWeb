@@ -29,13 +29,12 @@
                             <tr>
                                 <th style="width: 10px">Sl</th>
                                 <th>Date</th>
-                                <th>Code</th>
+                                
                                 <th>Business Name</th>
                                 <th>Person Name </th>
                                 <th>Next Call Date</th>
                                 <th>Time</th>
                                 <th>Lead Status</th>
-                             
                                 <th style="width:20px;text-align:center">Action</th>
                             </tr>
                         </thead>
@@ -48,10 +47,9 @@
                                 <tr>
                                     <td>@count</td>
                                     <td>@(item.DiscussionDate?.ToString("dd-MM-yyyy"))</td>
-                                    <td>@item.CustomerCode</td>
                                     <td>
                                         <div class="d-flex flex-column justify-content-center align-items-center">
-                                            @item.BusinessName  <span>||</span> @item.BusinessType
+                                            @item.BusinessName (@item.CustomerCode)  <span>||</span> @item.BusinessType
                                         </div>
                                     </td>
                                     <td>
@@ -74,6 +72,11 @@
                                                asp-controller="CustomerFollowUp" asp-action="Delete">
                                                 <i class="fa fa-trash"></i>
                                             </a>
+                                            <a class="btn btn-outline-info ms-2"
+                                                asp-route-id="@item.Id"
+                                               asp-controller="CustomerFollowUp" asp-action="UpdateStatus">
+                                                <i class="fa fa-rotate-right"></i>
+                                           </a>
                                         </div>
                                     </td>
                                 </tr>
