@@ -1,6 +1,20 @@
 ﻿@using LeadTrackWeb.ViewModel
-@model LeadTrackWeb.ViewModels.PagedResult<CustomerFollowUpVM>
 
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<!-- DataTables Bootstrap 5 CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css" />
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Bootstrap Bundle JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- DataTables JS -->
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
     <style>
         .bg-primary-opacity {
         background-color: rgba(13, 110, 253, 0.6) !important;
@@ -39,7 +53,7 @@
 
             <!-- 🔹 Table -->
             <div class="table-responsive border rounded">
-                <table class="table table-sm table-bordered table-hover align-middle mb-0">
+                <table id="leadTable" class="table table-sm table-bordered table-hover align-middle mb-0">
                     <thead class="table-light text-center">
                         <tr>
                             <th style="width:40px;">#</th>
@@ -55,10 +69,10 @@
 
                     <tbody id="domainBoady">
                         @{
-                            int count = ((Model.CurrentPage - 1) * Model.PageSize) + 1;
+                            int count = 1;
                         }
 
-                        @foreach (CustomerFollowUpVM item in Model.Items)
+                        @foreach (var item in Model)
                         {
                             <tr>
                                 <td class="text-center">@count</td>
@@ -103,7 +117,7 @@
             </div>
 
             <div class="text-center mt-3">
-                @await Html.PartialAsync("_Pagination", Model)
+               
             </div>
         </div>
     </div>
@@ -241,7 +255,36 @@
 
 
 <script>
-       $(document).on('click', '.viewDetailsBtn', function () {
+
+    $(document).ready(function () {
+         var table = $('#leadTable').DataTable({
+             "pageLength": 5,
+             "lengthMenu": [5, 10, 20, 50],
+             "ordering": true,
+             "paging": true,
+             "info": true,
+             "language": {
+                 "search": "", // hide default search label
+                 "searchPlaceholder": "Search",
+                 "lengthMenu": "_MENU_ rows",
+                 "info": "_TOTAL_ রেকর্ডের মধ্যে _START_ থেকে _END_ দেখানো হচ্ছে",
+                 "paginate": {
+                     "previous": "⬅️ Previous",
+                     "next": "Next ➡️"
+                 }
+             },
+             "dom": 'rt<"d-flex justify-content-between align-items-center p-2"<"p-0"l><"p-0"p>>'
+         });
+
+         // Custom search box
+         $('#searchBox').on('keyup', function () {
+             table.search(this.value).draw();
+         });
+     });
+
+
+
+    $(document).on('click', '.viewDetailsBtn', function () {
         var customerId = $(this).data('customer-id');
         console.log("🟢 Customer ID:", customerId);
 
@@ -293,7 +336,7 @@
 
 
 
-     $(document).on('click', '.filter-btn', function () {
+    $(document).on('click', '.filter-btn', function () {
         var status = $(this).data('status');
 
         $('.filter-btn').removeClass('active');
@@ -381,46 +424,5 @@
     });
 
 
-    $(document).ready(function () {
-
-        $('#searchBox').on('keyup', function () {
-            var name = $(this).val();
-
-            $.ajax({
-                url: '/Domain/Search',
-                data: {
-                    name: name,
-                },
-
-                success: function (data) {
-                    let rows = '';
-
-                    data.forEach((item,index) => {
-                        rows += `<tr>
-                            <td>${index + 1}</td>
-                            <td>${item.domainName}</td>
-                            <td>${item.updateBranch}</td>
-                            <td>${item.updateDate}</td>
-                            <td>${item.domainType}</td>
-                            <td>${item.status}</td>
-                             <td>
-                                        <div class="d-flex justify-content-center btn-group-sm ">
-
-                                            <a class="btn btn-primary ms-2" asp-route-id="item.Id" asp- controller="Medicine" asp-action="Edit">
-                                                <i class="fa fa-edit"></i>
-                                            </a>
-
-                                            <a class="btn btn-danger ms-2" asp-route-id="item.Id" asp-controller="Medicine" asp-action="Delete">
-                                                <i class="fa fa-trash"></i>
-                                            </a>
-                                        </div>
-                                    </td>
-                        </tr>`;
-                    });
-
-                    $('#domainBoady').html(rows);
-                }
-            });
-        });
-    });
+    
 </script>

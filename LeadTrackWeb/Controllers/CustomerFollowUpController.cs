@@ -20,7 +20,7 @@ namespace LeadTrackWeb.Controllers
 
 
         [HttpGet]
-        public IActionResult Index(int? status = 0, int page = 1, int pageSize = 10)
+        public IActionResult Index(int? status = 0)
         {
             // Step 1: সব follow-up load করো
             var allData = _unitofWork.CustomerFollowUpRepository.GetAll()
@@ -41,9 +41,7 @@ namespace LeadTrackWeb.Controllers
             }
 
             // Step 4: Pagination
-            var pagedData = latestData
-                            .OrderByDescending(x => x.Id)
-                            .ToPagedList(page, pageSize);
+            
 
             // Step 5: ViewBag
             ViewBag.LeadStatusList = System.Enum.GetValues(typeof(LeadCustomerStatus))
@@ -56,7 +54,7 @@ namespace LeadTrackWeb.Controllers
 
             ViewBag.CurrentStatus = status ?? 0;
 
-            return View(pagedData);
+            return View(latestData);
         }
 
         
