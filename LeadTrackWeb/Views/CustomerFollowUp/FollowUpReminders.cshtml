@@ -1,0 +1,453 @@
+﻿@using LeadTrackWeb.ViewModel
+
+
+<style>
+    .bg-primary-opacity {
+        background-color: rgba(13, 110, 253, 0.6) !important;
+        color: #fff;
+    }
+</style>
+@{
+    ViewData["Title"] = "Lead Follow-Up";
+}
+
+<div class="container-fluid mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-3">
+
+            <form method="get" asp-action="FollowUpReminders">
+                <div class="row mb-3">
+
+
+                    <!-- 🔹 Date Filters -->
+                    <div class="col-md-3">
+                        <label>From Date</label>
+                        <input type="date" name="fromDate" class="form-control" value="@ViewBag.FromDate" />
+                    </div>
+
+                    <div class="col-md-3">
+                        <label>To Date</label>
+                        <input type="date" name="toDate" class="form-control" value="@ViewBag.ToDate" />
+                    </div>
+
+                    <!-- 🔹 Search Button -->
+                    <div class="col-md-3 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary w-100">Search</button>
+                    </div>
+
+                </div>
+            </form>
+
+
+
+            <!-- 🔹 Filter + Search Bar -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <input type="text" id="searchBox" class="form-control "
+                           placeholder="🔍 Search Lead Customer" style="width:220px;" />
+
+                    <div class="btn-group " role="group">
+                        <button class="btn btn-outline-secondary filter-btn active" data-status="0">All</button>
+                        <button class="btn btn-outline-primary filter-btn" data-status="1">New</button>
+                        <button class="btn btn-outline-info filter-btn" data-status="2">Interested</button>
+                        <button class="btn btn-outline-warning filter-btn" data-status="3">Not Interested</button>
+                        <button class="btn btn-outline-info filter-btn" data-status="4">Connected</button>
+                        <button class="btn btn-outline-success filter-btn" data-status="5">Converted</button>
+                    </div>
+                </div>
+
+                <a asp-controller="CustomerFollowUp" asp-action="Save"
+                   class="btn  btn-primary shadow-sm">
+                    <i class="fa fa-plus me-1"></i> Add
+                </a>
+            </div>
+
+            <!-- 🔹 Table -->
+            <div class="table-responsive border rounded">
+                <table id="leadTable" class="table table-sm table-bordered table-hover align-middle mb-0">
+                    <thead class="table-light text-center">
+                        <tr>
+                            <th style="width:40px;">#</th>
+                            <th style="width:100px;">Date</th>
+                            <th>Business</th>
+                            <th>Contact</th>
+                            <th style="width:120px;">Next Call</th>
+                            <th style="width:80px;">Time</th>
+                            <th style="width:100px;">Status</th>
+                            <th style="width:90px;">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="domainBoady">
+                        @{
+                            int count = 1;
+                        }
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="text-center">@count</td>
+                                <td class="text-center align-middle">@(item.DiscussionDate?.ToString("dd-MM-yyyy"))</td>
+                                <td>
+                                    <div class="fw-semibold">@item.BusinessName</div>
+                                    <small class="text-muted">@item.BusinessType (@item.CustomerCode)</small>
+                                </td>
+                                <td>
+                                    <div>@(item.PersonName ?? "N/A")</div>
+                                    <small class="text-muted"><i class="fa fa-phone me-1"></i>@item.Phone</small>
+                                </td>
+                                <td class="text-center align-middle">@(item.NextFollowUpDate?.ToString("dd-MM-yyyy"))</td>
+                                <td class="text-center align-middle">@(item.NextFollowUpDate?.ToString("hh:mm tt"))</td>
+                                <td class="text-center align-middle">
+
+                                    @item.LeadStatus
+
+                                </td>
+                                <td class="text-center align-middle">
+                                    <div class="btn-group btn-group-sm ">
+                                        <a asp-route-id="@item.Id" asp-controller="CustomerFollowUp" asp-action="Edit"
+                                           class="btn btn-outline-primary"><i class="fa fa-edit"></i></a>
+                                        <a asp-route-id="@item.Id" asp-controller="CustomerFollowUp" asp-action="Delete"
+                                           class="btn btn-outline-danger"><i class="fa fa-trash"></i></a>
+                                        <button type="button" class="btn btn-outline-info updateStatusBtn"
+                                                data-customer-id="@item.CustomerId">
+                                            <i class="fa fa-rotate-right"></i>
+                                        </button>
+                                        <a href="javascript:void(0)"
+                                           class="btn btn-outline-primary viewDetailsBtn"
+                                           data-customer-id="@item.CustomerId">
+                                            <i class="bi bi-card-checklist"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            count++;
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-center mt-3">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Customer Follow-up Details Modal -->
+<div class="modal fade" id="followupDetailsModal" tabindex="-1" aria-labelledby="followupDetailsLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="followupDetailsLabel">Customer Follow-up History</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table table-bordered table-hover text-center">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Discussion Date</th>
+                            <th>Next Follow-up</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="followupDetailsBody">
+                        <tr>
+                            <td colspan="5" class="text-muted">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- 🔹 Update Status Modal -->
+<div class="modal fade" id="updateStatusModal" tabindex="-1" aria-labelledby="updateStatusLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <form id="updateStatusForm">
+                <div class="modal-header bg-primary-opacity py-2">
+                    <h6 class="modal-title" id="updateStatusLabel">
+                        <i class="fa fa-rotate-right me-1"></i> Update Lead Status
+                    </h6>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body small">
+                    <input type="hidden" id="followUpId" name="Id" />
+
+                    <div class="mb-2">
+                        <label class="form-label fw-semibold">Lead Status</label>
+                        <select id="leadStatus" name="LeadStatus" class="form-select form-select-sm" required>
+                            <option value="">-- Select Status --</option>
+                            @foreach (var status in (List<SelectListItem>)ViewBag.LeadStatusList)
+                            {
+                                <option value="@status.Value">@status.Text</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label fw-semibold">Next Follow-Up Date</label>
+                        <input type="text" id="nextDate" name="NextFollowUpDate"
+                               class="form-control form-control-sm NextFollowUpDate" />
+                    </div>
+
+                    <div>
+                        <label class="form-label fw-semibold">Remarks</label>
+                        <textarea id="remarks" name="Remarks"
+                                  class="form-control form-control-sm" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer py-2">
+                    <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-sm btn-primary">
+                        <i class="fa fa-save me-1"></i> Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Update Status Modal -->
+<div class="modal fade" id="updateStatusModal" tabindex="-1" aria-labelledby="updateStatusLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form id="updateStatusForm">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="updateStatusLabel">Update Lead Status</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="followUpId" name="Id" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Lead Status</label>
+                        <select id="leadStatus" name="LeadStatus" class="form-select" required>
+                            <option value="">-- Select Status --</option>
+                            @foreach (var status in (List<SelectListItem>)ViewBag.LeadStatusList)
+                            {
+                                <option value="@status.Value">@status.Text</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Next Follow-Up Date</label>
+                        <input type="text" id="nextDate" name="NextFollowUpDate" class="form-control NextFollowUpDate" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Remarks</label>
+                        <textarea id="remarks" name="Remarks" class="form-control" rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+    $(document).ready(function () {
+         var table = $('#leadTable').DataTable({
+             "pageLength": 10,
+             "lengthMenu": [5, 10, 20, 50],
+             "ordering": true,
+             "paging": true,
+             "info": true,
+             "language": {
+                 "search": "", // hide default search label
+                 "searchPlaceholder": "Search",
+                 "lengthMenu": "_MENU_ rows",
+                 "info": "_TOTAL_ রেকর্ডের মধ্যে _START_ থেকে _END_ দেখানো হচ্ছে",
+                 "paginate": {
+                     "previous": "⬅️ Previous",
+                     "next": "Next ➡️"
+                 }
+             },
+             "dom": 'rt<"d-flex justify-content-between align-items-center p-2"<"p-0"l><"p-0"p>>'
+         });
+
+         // Custom search box
+         $('#searchBox').on('keyup', function () {
+             table.search(this.value).draw();
+         });
+     });
+
+
+
+    $(document).on('click', '.viewDetailsBtn', function () {
+        var customerId = $(this).data('customer-id');
+        console.log("🟢 Customer ID:", customerId);
+
+        $('#followupDetailsModal').modal('show');
+        $('#followupDetailsBody').html('<tr><td colspan="5" class="text-muted">Loading...</td></tr>');
+
+        $.ajax({
+            url: '/CustomerFollowUp/GetCustomerHistory',
+            type: 'GET',
+            data: { customerId: customerId },
+            success: function (data) {
+                console.log("✅ Data received:", data);
+
+                if (data && data.length > 0) {
+                    let rows = '';
+                    data.forEach((item, index) => {
+                        rows += `
+                            <tr>
+                                <td>${index + 1}</td>
+                                <td>${formatDate(item.discussionDate)}</td>
+                                <td>${formatDate(item.nextFollowUpDate)}</td>
+                                <td><span class="badge bg-info">${item.leadStatus}</span></td>
+                                <td>${item.remarks ?? ''}</td>
+                            </tr>`;
+                    });
+                    $('#followupDetailsBody').html(rows);
+                } else {
+                    $('#followupDetailsBody').html('<tr><td colspan="5" class="text-danger">No records found!</td></tr>');
+                }
+            },
+            error: function (xhr) {
+                console.error("❌ AJAX Error:", xhr);
+                $('#followupDetailsBody').html('<tr><td colspan="5" class="text-danger">Error loading data!</td></tr>');
+            }
+        });
+    });
+
+
+    function formatDate(dateStr) {
+        if (!dateStr) return '';
+        const d = new Date(dateStr);
+        if (isNaN(d.getTime())) return '';
+        return d.toLocaleDateString('en-GB', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric'
+        }).replace(/\//g, '-'); // 🔹 "/" কে "-" এ পরিবর্তন করা হলো
+    }
+
+
+
+    $(document).on('click', '.filter-btn', function () {
+        var status = $(this).data('status');
+
+        $('.filter-btn').removeClass('active');
+        $(this).addClass('active');
+
+        // 🟢 আজকের তারিখ এবং +3 দিন হিসাব করো
+        var today = new Date();
+        var threeDaysLater = new Date();
+        threeDaysLater.setDate(today.getDate() + 3);
+
+        // Format YYYY-MM-DD (যাতে controller-এর সাথে match করে)
+        var formatDate = function (date) {
+            var year = date.getFullYear();
+            var month = ('0' + (date.getMonth() + 1)).slice(-2);
+            var day = ('0' + date.getDate()).slice(-2);
+            return `${year}-${month}-${day}`;
+        };
+
+        var fromDate = formatDate(today);
+        var toDate = formatDate(threeDaysLater);
+
+        $.ajax({
+            url: '/CustomerFollowUp/FollowUpReminders', // ✅ তোমার controller action এর নাম অনুযায়ী
+            type: 'GET',
+            data: {
+                status: status,
+                fromDate: fromDate,
+                toDate: toDate
+            },
+            success: function (response) {
+                var htmlContent = $(response).find('#domainBoady').html();
+                $('#domainBoady').html(htmlContent);
+            },
+            error: function () {
+                alert('⚠️ Filter failed!');
+            }
+        });
+    });
+
+
+    $(function () {
+        $(".NextFollowUpDate").datetimepicker({
+            dateFormat: "dd-mm-yy",
+            timeFormat: "hh:mm tt",
+            changeMonth: true,
+            changeYear: true
+        }).datetimepicker("setDate", new Date());
+
+        $(".input-group-text").click(function () {
+            $(".NextFollowUpDate").focus();
+        });
+    });
+
+    $(document).ready(function () {
+
+
+        $(document).on('click', '.updateStatusBtn', function () {
+            var customerId = $(this).data('customer-id');
+            $('#followUpId').val(customerId);
+            $('#updateStatusModal').modal('show');
+        });
+
+
+        $('#updateStatusForm').on('submit', function (e) {
+            e.preventDefault();
+
+            var formData = {
+                Id: $('#followUpId').val(),
+                LeadStatus: $('#leadStatus').val(),
+                NextFollowUpDate: $('#nextDate').val(),
+                Remarks: $('#remarks').val()
+            };
+
+            $.ajax({
+                url: '/CustomerFollowUp/SaveFromModal',
+                type: 'POST',
+                data: {
+                    LCFollowUp: {
+                        CustomerId: $('#followUpId').val(),
+                        LeadStatus: $('#leadStatus').val(),
+                        NextFollowUpDate: $('#nextDate').val(),
+                        Remarks: $('#remarks').val()
+                    }
+                },
+                success: function (response) {
+                    if (response.success) {
+                        alert('✅ Follow-up saved successfully!');
+                        $('#updateStatusModal').modal('hide');
+                        location.reload();
+                    } else {
+                        alert('❌ ' + (response.message || 'Save failed!'));
+                    }
+                },
+                error: function () {
+                    alert('⚠️ Something went wrong!');
+                }
+            });
+        });
+
+    });
+
+
+
+</script>
