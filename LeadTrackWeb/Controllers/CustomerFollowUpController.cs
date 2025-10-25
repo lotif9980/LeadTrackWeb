@@ -20,30 +20,42 @@ namespace LeadTrackWeb.Controllers
 
 
         [HttpGet]
-        public IActionResult Index(int? status = 0)
+        public IActionResult Index(int? status = 0, DateTime? fromDate = null, DateTime? toDate = null)
         {
-            // Step 1: সব follow-up load করো
+            // Step 1: Load all follow-up
             var allData = _unitofWork.CustomerFollowUpRepository.GetAll()
                             .OrderByDescending(x => x.Id)
                             .AsQueryable();
 
-            // Step 2: প্রত্যেক CustomerId অনুযায়ী latest follow-up record বাছাই করা
+            // Step 2: Latest follow-up per customer
             var latestData = allData
                 .GroupBy(x => x.CustomerId)
-                .Select(g => g.OrderByDescending(x => x.Id).FirstOrDefault())  // Latest entry per customer
+                .Select(g => g.OrderByDescending(x => x.Id).FirstOrDefault())
                 .AsQueryable();
 
-            // Step 3: Filter by status (if not "All")
+            // Step 3: Default date range = current month (if not searched manually)
+            if (!fromDate.HasValue || !toDate.HasValue)
+            {
+                var firstDay = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
+                var lastDay = firstDay.AddMonths(1).AddDays(-1);
+
+                fromDate = firstDay;
+                toDate = lastDay;
+            }
+
+            // Step 4: Filter by date
+            latestData = latestData.Where(x =>
+                x.DiscussionDate >= fromDate.Value &&
+                x.DiscussionDate <= toDate.Value);
+
+            // Step 5: Filter by status
             if (status.HasValue && status.Value > 0)
             {
                 var leadStatusEnum = (LeadCustomerStatus)status.Value;
                 latestData = latestData.Where(x => x.LeadStatus == leadStatusEnum);
             }
 
-            // Step 4: Pagination
-            
-
-            // Step 5: ViewBag
+            // Step 6: ViewBag (status + date filter info)
             ViewBag.LeadStatusList = System.Enum.GetValues(typeof(LeadCustomerStatus))
                 .Cast<LeadCustomerStatus>()
                 .Select(e => new SelectListItem
@@ -53,11 +65,14 @@ namespace LeadTrackWeb.Controllers
                 }).ToList();
 
             ViewBag.CurrentStatus = status ?? 0;
+            ViewBag.FromDate = fromDate.Value.ToString("yyyy-MM-dd");
+            ViewBag.ToDate = toDate.Value.ToString("yyyy-MM-dd");
 
             return View(latestData);
         }
 
-        
+
+
 
         [HttpGet]
         public IActionResult Save()
