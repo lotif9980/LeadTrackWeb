@@ -2,9 +2,160 @@
     ViewData["Title"] = "Edit Page";
 }
 
-<div class="d-flex justify-content-center align-items-center" style="height: 80vh;">
-    <div class="text-center">
-        <h1>Edit not working.</h1>
-        <a asp-action="Index" class="btn btn-danger  mt-3">Back</a>
-    </div>
+
+
+@using LeadTrackWeb.Models
+@using LeadTrackWeb.ViewModel
+@model LeadCustomerSVM
+@{
+    ViewData["Title"] = "Lead Customer Add";
+}
+
+<div class="container mt-3">
+    <form asp-action="Update" id="myForm" method="post" enctype="multipart/form-data">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <div class="d-flex justify-content-between align-items-center">
+                    <strong class="mb-0">Lead Customer Information</strong>
+                    <a class="btn btn-primary btn-sm" asp-action="Index">Existing Customer</a>
+                </div>
+
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <!-- Left Column -->
+                    <div class="col-md-6 border-end">
+
+                        <input hidden  asp-for="LeadCustomer.Id" class="form-control" id="code" readonly>
+                        <div class="mb-3 row">
+                            <label asp-for="LeadCustomer.Code" class="col-sm-4 col-form-label">Code</label>
+                            <div class="col-sm-8">
+                                <input asp-for="LeadCustomer.Code" class="form-control" id="code" readonly>
+                                <span asp-validation-for="LeadCustomer.Code" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 row">
+                            <label asp-for="LeadCustomer.BusinessName" class="col-sm-4 col-form-label">Business Name</label>
+                            <div class="col-sm-8">
+                                <input asp-for="LeadCustomer.BusinessName" class="form-control" id="bName">
+                                <span asp-validation-for="LeadCustomer.BusinessName" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 row">
+                            <label asp-for="LeadCustomer.PersonName" class="col-sm-4 col-form-label">Person Name</label>
+                            <div class="col-sm-8">
+                                <input asp-for="LeadCustomer.PersonName" class="form-control" id="personName">
+                                <span asp-validation-for="LeadCustomer.PersonName" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 row">
+                            <label asp-for="LeadCustomer.Phone" class="col-sm-4 col-form-label">Phone</label>
+                            <div class="col-sm-8">
+                                <input asp-for="LeadCustomer.Phone" class="form-control" id="phone" type="number">
+                                <span asp-validation-for="LeadCustomer.Phone" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 row">
+                            <label asp-for="LeadCustomer.Address" class="col-sm-4 col-form-label">Address</label>
+                            <div class="col-sm-8">
+                                <input asp-for="LeadCustomer.Address" class="form-control" id="address">
+                                <span asp-validation-for="LeadCustomer.Address" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="col-md-6">
+                        <div class="mb-4 row">
+                            <label asp-for="LeadCustomer.ZoneId" class="col-sm-4 col-form-label">Zone</label>
+                            <div class="col-sm-8">
+                                <select id="zoneId" asp-for="LeadCustomer.ZoneId" class="form-control zone-dropdown"
+                                        asp-items="@(new SelectList(Model.Zones, "Id", "ZoneName"))">
+                                    <option value="">---Select Zone---</option>
+                                </select>
+                                <span asp-validation-for="LeadCustomer.ZoneId" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4 row">
+                            <label asp-for="LeadCustomer.BusinessType" class="col-sm-4 col-form-label">Business Type</label>
+                            <div class="col-sm-8">
+                                <select id="businessId" asp-for="LeadCustomer.BusinessType" class="form-control business-dropdown"
+                                        asp-items="@(new SelectList(Model.Busines, "Id", "BusinesName"))">
+                                    <option value="">---Select Business Type---</option>
+                                </select>
+                                <span asp-validation-for="LeadCustomer.ZoneId" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 row">
+                            <label asp-for="LeadCustomer.Note" class="col-sm-4 col-form-label">Note</label>
+                            <div class="col-sm-8">
+                                <textarea asp-for="LeadCustomer.Note" class="form-control" rows="3"></textarea>
+                                <span asp-validation-for="LeadCustomer.Note" class="text-danger"></span>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+
+                <!-- Buttons -->
+                <div class="d-flex justify-content-end gap-2 mt-3">
+                    <button type="reset" class="btn btn-danger">Reset</button>
+                    <button type="submit" class="btn btn-warning">Save</button>
+                </div>
+            </div>
+        </div>
+    </form>
 </div>
+
+<script>
+    $(document).ready(function(){
+
+        $(".zone-dropdown,.business-dropdown").select2({ width: '100%', allowClear: true });
+        $(document).on('select2:open', () => { document.querySelector('.select2-search__field').focus(); });
+
+
+        $("#myForm").on('submit',function(){
+            var bName=$("#bName").val().trim();
+            var phone=$("#phone").val().trim();
+            var address=$("#address").val().trim();
+            var zoneId=$("#zoneId").val().trim();
+            var businessId=$("#businessId").val().trim();
+
+
+            var offset=20;
+            var container=$("body");
+
+            if(bName==="")offset=createAlert("❌ Business Name is Required",container,offset)
+            if(phone==="")offset=createAlert("❌ Contact No is Required",container,offset)
+            if(address==="")offset=createAlert("❌ Address is Required",container,offset)
+            if(zoneId==="")offset=createAlert("❌ Zone Name is Required",container,offset)
+            if(businessId==="")offset=createAlert("❌ Business Name is Required",container,offset)
+
+
+               if($(".field-alert").length >0) return false;
+               this.submit();
+        });
+
+            // $("#showCourseDetails").change(function () {
+            //     if ($(this).is(":checked")) {
+            //         $("#courseFeeSection").slideDown();
+            //     } else {
+            //         $("#courseFeeSection").slideUp();
+            //     }
+            // });
+
+
+
+    })
+
+</script>
+

@@ -69,7 +69,42 @@ namespace LeadTrackWeb.Controllers
 
         public IActionResult Edit(int id)
         {
-            return View();
+            var leadCustomer = _unitofWork.LeadCustomerRepository.GetById(id);
+
+            var data = new LeadCustomerSVM
+            {
+                LeadCustomer = leadCustomer,
+                Busines = _unitofWork.BusinesRepository.GetAll(),
+                Zones = _unitofWork.ZoneRepository.GetAll()
+            };
+            return View(data);
+        }
+
+
+        public IActionResult Update(LeadCustomerSVM model)
+        {
+            if (!IsValidLeadCustomer(model))
+            {
+                TempData["Message"] = "❌ Invalid Data";
+                TempData["MessageType"] = "danger";
+                return ReturnLeadCustomer(model);
+            }
+
+            if (IsLeadCustomerDuplicate(model))
+            {
+                TempData["Message"] = "❌ Already Added";
+                TempData["MessageType"] = "danger";
+                return ReturnLeadCustomer(model);
+            }
+
+            var leadcustomer = UpdateSave(model);
+           
+
+            TempData["Message"] = "✅ Save Successful";
+            TempData["MessageType"] = "success";
+
+
+            return RedirectToAction("Index");
         }
 
         public IActionResult Delete(int id)
@@ -122,7 +157,7 @@ namespace LeadTrackWeb.Controllers
 
         private bool IsLeadCustomerDuplicate(LeadCustomerSVM model)
         {
-            return _unitofWork.LeadCustomerRepository.DuplicateCheck(model.LeadCustomer.Phone);
+            return _unitofWork.LeadCustomerRepository.DuplicateCheck(model.LeadCustomer.Phone,model.LeadCustomer.Id);
         }
 
       
@@ -164,6 +199,28 @@ namespace LeadTrackWeb.Controllers
 
             return data;
         }
+
+        private LeadCustomer UpdateSave(LeadCustomerSVM model)
+        {
+            var leadCustomer = new LeadCustomer
+            {
+                Id = model.LeadCustomer.Id,
+                BusinessName = model.LeadCustomer.BusinessName,
+                PersonName = model.LeadCustomer.PersonName,
+                Code = model.LeadCustomer.Code,
+                Phone = model.LeadCustomer.Phone,
+                Address = model.LeadCustomer.Address,
+                ZoneId = model.LeadCustomer.ZoneId,
+                BusinessType = model.LeadCustomer.BusinessType,
+                Note = model.LeadCustomer.Note,
+                CreatedDate=DateTime.Now
+            };
+
+            _unitofWork.LeadCustomerRepository.Update(leadCustomer);
+            _unitofWork.Complete();
+            return leadCustomer;
+        }
+
 
 
         private void SetTempMessage(bool isSuccess, string successMsg, string failMsg)

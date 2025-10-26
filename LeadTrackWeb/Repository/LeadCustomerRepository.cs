@@ -50,9 +50,19 @@ namespace LeadTrackWeb.Repository
            _db.LeadCustomers.Add(leadCustomer);
         }
 
-        public bool DuplicateCheck(string contatNo)
+        public bool DuplicateCheck(string contatNo, int? id = null)
         {
-            return _db.LeadCustomers.Any(x=>x.Phone==contatNo);
+            if (id.HasValue && id.Value > 0)
+            {
+                
+                return _db.LeadCustomers.Any(x => x.Phone==contatNo && x.Id != id.Value);
+            }
+            else
+            {
+               
+                return _db.LeadCustomers.Any(x => x.Phone == contatNo);
+            }
+          
         }
 
         public void Delete(int id)
@@ -64,6 +74,16 @@ namespace LeadTrackWeb.Repository
         public bool TransactionCheck(int id)
         {
             return _db.LeadCustomerFollowUps.Any(x=>x.CustomerId==id);
+        }
+
+        public LeadCustomer GetById(int id)
+        {
+            return _db.LeadCustomers.Find(id);
+        }
+
+        public void Update(LeadCustomer customer)
+        {
+            _db.LeadCustomers.Update(customer);
         }
     }
 }

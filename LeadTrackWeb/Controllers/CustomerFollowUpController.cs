@@ -152,10 +152,16 @@ namespace LeadTrackWeb.Controllers
             _unitofWork.CustomerFollowUpRepository.Delete(id);
            var result=  _unitofWork.Complete();
 
-            SetTempMessage(result > 0, "✅ Save Successful", "❌ Delete Failed");
+            SetTempMessage(result > 0, "✅ Delete Successful", "❌ Delete Failed");
 
             return RedirectToAction("Index");
         }
+
+        public IActionResult Edit(int id)
+        {
+            return View();
+        }
+
 
         private void SetTempMessage(bool isSuccess, string successMsg, string failMsg)
         {

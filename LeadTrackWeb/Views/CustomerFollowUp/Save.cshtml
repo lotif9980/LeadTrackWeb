@@ -28,10 +28,10 @@
                             <label asp-for="LCFollowUp.DiscussionDate" class="col-sm-3 col-form-label">Date</label>
                             <div class="col-sm-9">
                                 <div class="input-group">
-                                    <input type="text" id="DdateTO" asp-for="LCFollowUp.DiscussionDate"
+                                    <input type="text" id="date" asp-for="LCFollowUp.DiscussionDate"
                                            class="form-control"
                                            value="@DateTime.Now.ToString("dd-MM-yyyy")" />
-                                    <span class="input-group-text">
+                                    <span class="input-group-text just-Date">
                                         <i class="fa fa-calendar"></i>
                                     </span>
                                 </div>
@@ -56,7 +56,7 @@
                             <div class="col-sm-9">
                                 <div class="input-group">
                                     <input asp-for="LCFollowUp.NextFollowUpDate" type="text" class="form-control" id="NextFollowUp" />
-                                    <span class="input-group-text">
+                                    <span class="input-group-text date-time">
                                         <i class="fa fa-calendar"></i>
                                     </span>
                                 </div>
@@ -80,7 +80,7 @@
                         <div class="mb-3 row">
                             <label asp-for="LCFollowUp.Remarks" class="col-sm-3 col-form-label">Remarks</label>
                             <div class="col-sm-9">
-                                <input asp-for="LCFollowUp.Remarks" class="form-control" id="note">
+                                <textarea asp-for="LCFollowUp.Remarks" class="form-control" rows="3"></textarea>
                                 <span asp-validation-for="LCFollowUp.Remarks" class="text-danger"></span>
                             </div>
                         </div>
@@ -108,20 +108,20 @@
             changeYear: true
         }).datetimepicker("setDate", new Date());
 
-        $(".input-group-text").click(function () {
+        $(".date-time").click(function () {
             $("#NextFollowUp").focus();
         });
     });
 
     $(function () {
-        $("#DdateTO").datepicker({
+        $("#date").datepicker({
             dateFormat: "dd-mm-yy",
             changeMonth: true,
             changeYear: true
         });
 
-        $(".input-group-text").click(function () {
-            $("#DdateTO").focus();
+        $(".just-Date").click(function () {
+            $("#date").focus();
         });
     });
 
