@@ -16,7 +16,7 @@ namespace LeadTrackWeb.ViewModel
         public string? PersonName { get; set; }
         public string? Phone {  get; set; }
         public DateTime? DiscussionDate { get; set; }
-        public DateTime? NextFollowUpDate { get; set; }
+        public DateTime NextFollowUpDate { get; set; }
         //public int? LeadStatus { get; set; }
         public LeadCustomerStatus LeadStatus { get; set; }
         public string? Notes { get; set; }

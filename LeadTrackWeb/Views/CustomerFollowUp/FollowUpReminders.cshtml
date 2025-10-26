@@ -31,14 +31,18 @@
                     </div>
 
                     <!-- 🔹 Search Button -->
-                    <div class="col-md-3 d-flex align-items-end">
+                    <div class="col-md-2 d-flex align-items-end">
                         <button type="submit" class="btn btn-primary w-100">Search</button>
+                    </div>
+
+                    <div class="col-md-2 d-flex align-items-end">
+                        <a asp-controller="CustomerFollowUp" asp-action="FollowUpReminders" class="btn btn-outline-success w-100">Refresh</a>
                     </div>
 
                 </div>
             </form>
 
-
+           
 
             <!-- 🔹 Filter + Search Bar -->
             <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">

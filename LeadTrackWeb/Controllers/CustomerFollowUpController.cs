@@ -244,18 +244,18 @@ namespace LeadTrackWeb.Controllers
         [HttpGet]
         public IActionResult FollowUpReminders(int? status = 0, DateTime? fromDate = null, DateTime? toDate = null)
         {
-            // Step 1: Load all follow-up
+   
             var allData = _unitofWork.CustomerFollowUpRepository.GetAll()
                             .OrderByDescending(x => x.Id)
                             .AsQueryable();
 
-            // Step 2: Latest follow-up per customer
+          
             var latestData = allData
                 .GroupBy(x => x.CustomerId)
                 .Select(g => g.OrderByDescending(x => x.Id).FirstOrDefault())
                 .AsQueryable();
 
-            // Step 3: Default date range = আজকের তারিখ থেকে পরের ৩ দিন পর্যন্ত
+    
             if (!fromDate.HasValue || !toDate.HasValue)
             {
                 var today = DateTime.Today;
@@ -263,19 +263,21 @@ namespace LeadTrackWeb.Controllers
                 toDate = today.AddDays(3);
             }
 
-            // Step 4: Date-only filter (time বাদ)
+           
             latestData = latestData.Where(x =>
                 x.NextFollowUpDate.Date >= fromDate.Value.Date &&
                 x.NextFollowUpDate.Date <= toDate.Value.Date);
 
-            // Step 5: Filter by status
+          
             if (status.HasValue && status.Value > 0)
             {
                 var leadStatusEnum = (LeadCustomerStatus)status.Value;
                 latestData = latestData.Where(x => x.LeadStatus == leadStatusEnum);
             }
 
-            // Step 6: ViewBag (status + date filter info)
+            latestData = latestData.OrderBy(x => x.NextFollowUpDate);
+
+
             ViewBag.LeadStatusList = System.Enum.GetValues(typeof(LeadCustomerStatus))
                 .Cast<LeadCustomerStatus>()
                 .Select(e => new SelectListItem

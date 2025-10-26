@@ -28,7 +28,7 @@ namespace LeadTrackWeb.Repository
                           PersonName= lc.PersonName,
                           Phone=lc.Phone,
                           DiscussionDate =lead.DiscussionDate,
-                          NextFollowUpDate=lead.NextFollowUpDate,
+                          NextFollowUpDate= (DateTime)lead.NextFollowUpDate,
                           LeadStatus=lead.LeadStatus,
                           CustomerId=lead.CustomerId,
                           Remarks=lead.Remarks
