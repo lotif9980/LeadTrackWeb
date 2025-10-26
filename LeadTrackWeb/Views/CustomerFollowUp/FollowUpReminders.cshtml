@@ -6,6 +6,21 @@
         background-color: rgba(13, 110, 253, 0.6) !important;
         color: #fff;
     }
+     
+        #followupDetailsModal table td, #followupDetailsModal table th{
+        
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        #followupDetailsModal table td.remarks-cell {
+            white-space: normal !important;
+            word-wrap: break-word;
+            max-width: 250px; 
+        }
+</style>
+
+    }
 </style>
 @{
     ViewData["Title"] = "Lead Follow-Up";
@@ -108,8 +123,6 @@
                                     <div class="btn-group btn-group-sm ">
                                         <a asp-route-id="@item.Id" asp-controller="CustomerFollowUp" asp-action="Edit"
                                            class="btn btn-outline-primary"><i class="fa fa-edit"></i></a>
-                                        <a asp-route-id="@item.Id" asp-controller="CustomerFollowUp" asp-action="Delete"
-                                           class="btn btn-outline-danger"><i class="fa fa-trash"></i></a>
                                         <button type="button" class="btn btn-outline-info updateStatusBtn"
                                                 data-customer-id="@item.CustomerId">
                                             <i class="fa fa-rotate-right"></i>
@@ -318,7 +331,7 @@
                                 <td>${formatDate(item.discussionDate)}</td>
                                 <td>${formatDate(item.nextFollowUpDate)}</td>
                                 <td><span class="badge bg-info">${item.leadStatus}</span></td>
-                                <td>${item.remarks ?? ''}</td>
+                                <td class="remarks-cell">${item.remarks ?? ''}</td>
                             </tr>`;
                     });
                     $('#followupDetailsBody').html(rows);
