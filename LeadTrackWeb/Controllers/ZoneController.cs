@@ -64,6 +64,13 @@ namespace LeadTrackWeb.Controllers
 
         public IActionResult Delete(int id)
         {
+            var transactionCheck=_unitofWork.ZoneRepository.truncationCheck(id);
+            if (transactionCheck)
+            {
+                TempData["Message"] = "❌ Already Transaction";
+                TempData["MessageType"] = "danger";
+                return RedirectToAction("Index");
+            }
             
             _unitofWork.ZoneRepository.Delete(id);
             var result= _unitofWork.Complete();

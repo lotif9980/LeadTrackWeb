@@ -10,6 +10,7 @@ namespace LeadTrackWeb.Repository
         public bool DuplicateCheck(string name);
         public void Delete(int id);
         public Zone GetById(int id);
-        public void Update(Zone zone); 
+        public void Update(Zone zone);
+        public bool truncationCheck(int id);
     }
 }

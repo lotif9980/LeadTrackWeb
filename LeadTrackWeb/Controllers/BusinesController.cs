@@ -93,6 +93,13 @@ namespace LeadTrackWeb.Controllers
 
         public IActionResult Delete(int id)
         {
+            var transactionCheck=_unitofWork.BusinesRepository.TransactionCheck(id);
+            if (transactionCheck)
+            {
+                TempData["Message"] = "❌ Delete Faild, Already Transaction";
+                TempData["MessageType"] = "danger";
+                return RedirectToAction("Index");
+            }
             _unitofWork.BusinesRepository.Delete(id);
            var result=  _unitofWork.Complete();
             if (result > 0)

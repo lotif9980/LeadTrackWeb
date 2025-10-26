@@ -10,6 +10,7 @@ namespace LeadTrackWeb.Repository
         public void Save(LeadCustomer leadCustomer);
         public bool DuplicateCheck(string contatNo);
         public void Delete(int id);
+        public bool TransactionCheck(int id);
 
     }
 }

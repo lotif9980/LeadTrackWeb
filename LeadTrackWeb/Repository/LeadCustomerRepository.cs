@@ -60,5 +60,10 @@ namespace LeadTrackWeb.Repository
             var data = _db.LeadCustomers.Find(id);
             _db.LeadCustomers.Remove(data);
         }
+
+        public bool TransactionCheck(int id)
+        {
+            return _db.LeadCustomerFollowUps.Any(x=>x.CustomerId==id);
+        }
     }
 }

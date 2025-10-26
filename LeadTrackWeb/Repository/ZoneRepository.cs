@@ -53,5 +53,10 @@ namespace LeadTrackWeb.Repository
         {
             _db.Zones.Update(zone);
         }
+
+        public bool truncationCheck(int id)
+        {
+            return _db.LeadCustomers.Any(x=>x.ZoneId==id);
+        }
     }
 }

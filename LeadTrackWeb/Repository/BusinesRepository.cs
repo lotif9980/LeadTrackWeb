@@ -53,6 +53,11 @@ namespace LeadTrackWeb.Repository
         {
            _db.Business.Update(busines);
         }
+
+        public bool TransactionCheck(int id)
+        {
+            return _db.LeadCustomers.Any(x=>x.BusinessType == id);
+        }
     }
 
 }

@@ -67,12 +67,24 @@ namespace LeadTrackWeb.Controllers
             return RedirectToAction("Save");
         }
 
+        public IActionResult Edit(int id)
+        {
+            return View();
+        }
 
         public IActionResult Delete(int id)
         {
+            var TransactionCheck=_unitofWork.LeadCustomerRepository.TransactionCheck(id);
+            if (TransactionCheck)
+            {
+                TempData["Message"] = "❌ Delete Faild, Already Transaction";
+                TempData["MessageType"] = "danger";
+                return RedirectToAction("Index");
+            }
+
             _unitofWork.LeadCustomerRepository.Delete(id);
             var result= _unitofWork.Complete();
-            SetTempMessage(result > 0, "✅ Save Successful", "❌ Delete Failed");
+            SetTempMessage(result > 0, "✅ Delete Successful", "❌ Delete Failed");
 
             return RedirectToAction("Index");
         }

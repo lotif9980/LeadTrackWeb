@@ -12,6 +12,7 @@ namespace LeadTrackWeb.Repository
         public Busines GetById(int id);
         public void Delete(int id);
         public void Update(Busines busines);
+        public bool TransactionCheck(int id);
        
     }
 }
