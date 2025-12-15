@@ -128,5 +128,33 @@
           <button type="submit" class="glassBtn">Login</button>
         </div>
       </div>
+
+
+        <div class="text-center mt-3 bg-danger text-white p-3 rounded">
+            <p class="mb-1">
+                <strong>Demo Admin</strong>
+            </p>
+            <p class="mb-2">
+                AdminUser: <code class="text-dark">admin</code><br />
+                Password: <code class="text-dark">1234</code>
+            </p>
+
+            <button type="button" id="fillDemo"
+                    class="btn btn-light btn-sm">
+                Use Demo Credentials
+            </button>
+        </div>
     </div>
+
+
+
 </form>
+
+
+
+<script>
+    document.getElementById("fillDemo").addEventListener("click", function () {
+        document.getElementById("Username").value = "admin";
+        document.getElementById("password").value = "1234";
+    });
+</script>
