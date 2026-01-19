@@ -34,6 +34,7 @@ namespace LeadTrackWeb.Data
         public DbSet<Busines> Business { get; set; }
         public DbSet<LeadCustomer> LeadCustomers { get; set; }
         public DbSet<LeadCustomerFollowUp> LeadCustomerFollowUps {  get; set; }
+        public DbSet<Menu> Menus { get; set; }
 
     }
 }

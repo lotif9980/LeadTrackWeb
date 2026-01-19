@@ -6,6 +6,7 @@
         IBusinesRepository BusinesRepository { get; }
         ILeadCustomerRepository LeadCustomerRepository { get; }
         ICustomerFollowUpRepository CustomerFollowUpRepository { get; }
+        IMenuRepository MenuRepository { get; }
 
         int Complete();
     }

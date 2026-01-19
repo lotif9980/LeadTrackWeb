@@ -10,6 +10,7 @@ namespace LeadTrackWeb.Repository
         public IBusinesRepository BusinesRepository {  get; set; }
         public ILeadCustomerRepository LeadCustomerRepository { get; set; }
         public ICustomerFollowUpRepository CustomerFollowUpRepository {  get; set; }
+        public IMenuRepository MenuRepository { get; set; }
 
 
         public int Complete()
@@ -27,7 +28,8 @@ namespace LeadTrackWeb.Repository
              IZoneRepository zoneRepository,
              IBusinesRepository businesRepository,
              ILeadCustomerRepository leadCustomerRepository,
-             ICustomerFollowUpRepository customerFollowUpRepository
+             ICustomerFollowUpRepository customerFollowUpRepository,
+             IMenuRepository menuRepository
         )
         {
             _db = db;
@@ -35,6 +37,7 @@ namespace LeadTrackWeb.Repository
             BusinesRepository = businesRepository;
             LeadCustomerRepository = leadCustomerRepository;
             CustomerFollowUpRepository= customerFollowUpRepository;
+            MenuRepository = menuRepository;
         }
     }
 }

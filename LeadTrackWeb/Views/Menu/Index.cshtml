@@ -1,0 +1,33 @@
+﻿@model List<Menu>
+
+
+<ul class="nav">
+@foreach (var parent in Model.Where(m => m.ParentMenuId == null))
+{
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle"
+           href="#"
+           role="button"
+           data-bs-toggle="dropdown"
+           aria-expanded="false">
+            @parent.MenuName
+        </a>
+
+        <ul class="dropdown-menu">
+        @foreach (var child in Model.Where(m => m.ParentMenuId == parent.Id))
+        {
+            <li>
+                <a class="dropdown-item"
+                   asp-controller="@child.ControllerName"
+                   asp-action="@child.ActionName">
+                    @child.MenuName
+                </a>
+            </li>
+        }
+        </ul>
+    </li>
+}
+</ul>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+

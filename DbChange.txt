@@ -1,5 +1,30 @@
 
 -------------------------------------------------------------------------------------------------------------
+---------------------------------------19.01.2026------------------------------------------------------------
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[Menus](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[MenuName] [nvarchar](100) NOT NULL,
+	[ControllerName] [nvarchar](255) NULL,
+	[ActionName] [nvarchar](255) NULL,
+	[ParentMenuId] [int] NULL,
+	[MenuOrder] [int] NOT NULL,
+	[IsActive] [bit] NOT NULL,
+ CONSTRAINT [PK_Menus] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+
+
+-------------------------------------------------------------------------------------------------------------
 ---------------------------------------22.10.2025------------------------------------------------------------
 
 /****** Object:  Table [dbo].[LeadCustomerFollowUps]    Script Date: 22-Oct-25 5:27:12 PM ******/
